@@ -1,82 +1,106 @@
 {
   "key": "person:huang-yitan:2026-08-09:horizontal",
-  "generatedAt": "2026-11-11T04:03:15.750Z",
+  "generatedAt": "2026-12-04T23:03:34.189Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "d6492f99e60c2d91593c4ba69d00e82c4178153aacb1be91d7782b6262a0ac74",
-  "contentHash": "d6492f99e60c2d91593c4ba69d00e82c4178153aacb1be91d7782b6262a0ac74",
+  "inputHash": "720299ed3af1c8297e0528ab7d9974f6d842585a7b02b828f404887fcaa4ff33",
+  "contentHash": "720299ed3af1c8297e0528ab7d9974f6d842585a7b02b828f404887fcaa4ff33",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "非常好",
-    "headline": "权限判断生命周期建模与PEDR：从静态责任链推进到依赖感知的再裁决闭环",
-    "overviewSentence": "黄奕坦本周将权限缓存问题重新定义为“权限判断是否仍有资格被复用”，给出生命周期模型、五类失效场景、PEDR算法草图与依赖图schema，并已规划最小可验证实验。",
-    "shortRead": "本周硬进展集中于访问控制生命周期建模：新增决策记忆结构、五类失效场景、PEDR算法草图和权限依赖图schema，并将前两周责任链对齐为时间维度的闭环。项目管理上如实记录计划偏差并主动纠偏，提出下周JHipster最小依赖图与三策略对照实验。证据等级B/C，尚未运行实现，但已明确卡点和验证路径。",
-    "levelRationale": "这份周报在硬进展、认知增量、价值判断、项目管理和自动化沉淀上均达到正向等级。硬进展为四个v0资产，认知上区分了“依赖漂移”与“依赖缺失”，并指出TTL只是时间代理；项目管理包含时间投入、偏差原因、关键路径和纠偏动作，达到很好水平；价值判断8万元且给出REFINE建议，但当前仍是方法设计阶段，缺少运行代码与量化结果，故评为“非常好”而非“特别值得读”。",
-    "sameWeekPosition": "按本周研究管理标准，这份周报属于较值得优先阅读的一类。其生命周期模型和PEDR算法草图有较强的认知增量，项目管理自我纠偏清晰，但尚未产出可验证实验，需要老师在下周关注最小实现是否落地。",
+    "headline": "权限缓存的真问题不是TTL，而是依赖变化后旧判断是否仍可信",
+    "overviewSentence": "本周把权限缓存从固定TTL问题推进为权限判断生命周期与预测误差再巩固，形成PEDR算法草图和依赖图schema，并明确下周最小验证动作。",
+    "shortRead": "本周在BAC权限判断上形成生命周期模型、五类失效场景、PEDR算法草图和依赖图schema，并把缓存策略重定义为可校准的认知控制；项目管理识别出当前最大不确定点是继续扩展类比而无代码数据，已纠偏到两个最小场景和内存级原型，下周可验证。",
+    "levelRationale": "硬进展达到方法设计与schema级，尚未完成运行代码和对照实验；认知增量、CoT's CoT、元认知变化和项目管理均较突出，且下周动作具体可验证。因此评为“非常好”。",
+    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
     "highlightedSignals": [
-      "将权限判断抽象为带依赖、版本、证据与置信度的决策记忆，而不只是布尔值与TTL。",
-      "明确五类失效场景并区分依赖漂移与依赖缺失，避免误归因为缓存过期。",
-      "提出PEDR最小控制逻辑：复用前比较依赖快照，预测误差触发重裁决与怀疑传播。",
-      "项目管理偏差分析准确：指出最大风险是继续扩展类比而没有代码与对照实验，并主动收缩到两个最小场景。",
-      "自动化路径具体：列出decision memory、dependency extractor、PEDR controller等可沉淀模块和benchmark。",
-      "老师可学到的新东西凝练：权限缓存缓存的是“角色、owner、tenant、委托与策略仍和当初一样”这组世界假设。"
+      {
+        "title": "权限判断生命周期模型 v0",
+        "detail": "明确生成、绑定、复用、失效、再裁决五阶段，并把依赖、版本、证据、置信度纳入判断状态。"
+      },
+      {
+        "title": "五类生命周期失效场景表 v0",
+        "detail": "覆盖 role、owner、delegation、tenant、policy 五类关键授权依赖，并区分依赖漂移与依赖缺失两类根因。"
+      },
+      {
+        "title": "PEDR 算法草图 v0",
+        "detail": "定义依赖观测—预测误差—复用/重裁决—怀疑传播—证据更新的闭环，并限制强化必须有上限。"
+      },
+      {
+        "title": "权限依赖图 schema v0",
+        "detail": "节点与边带 source location、version/fingerprint、evidence、last_observed_at 和 invalidation trigger。"
+      },
+      {
+        "title": "元认知边界判断",
+        "detail": "依赖图不是输入准备，而是系统自我认知边界：图中没有的关系，系统就没有能力产生预测误差。"
+      },
+      {
+        "title": "项目管理纠偏",
+        "detail": "主动将下周收敛为两个最小失效场景和内存级 PEDR 三组对照，避免继续扩大 taxonomy 而无验证。"
+      }
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "价值判断达到很好水平：识别真实问题、买家、可沉淀资产，并给出REFINE建议与8万元估值。",
-        "evidence": "周报第6节指出固定TTL不能满足安全与性能，列出多租户SaaS、IAM厂商、AppSec团队等潜在买单方；周报第7节给出8万元估值及计算依据；结论为REFINE，压缩到两个最小场景和对照实验。",
-        "nextLift": "可在下周实验后给出更细的资产拆分估值，例如单独估计temporal BAC benchmark与dependency extractor的价值，避免整体估值被算法未验证拖累。"
+        "read": "非常好",
+        "evidence": "报告明确回答真实问题、买单方、局部优化与通用能力边界；估计价值8万并给出计算依据；结论为 REFINE，并说明即使 PEDR 不优于事件驱动，依赖图和 benchmark 仍可独立沉淀。",
+        "nextLift": "建议把安全收益进一步折算为 unauthorized window、误重裁决次数或恢复延迟等可比较单位，避免仅用研发成本倍数支撑估值。"
       },
       "projectManagement": {
-        "read": "项目管理达到很好水平：如实记录计划偏差、投入时间、关键路径和纠偏动作，自我纠偏意识强。",
-        "evidence": "周报第9节指出原计划未完成update/delete动态确认和SpEL解析，转为生命周期收敛；投入20小时；关键路径为最小依赖图；纠偏动作包括暂停新增失效类型、PEDR限定内存级、每条候选边携带证据。",
-        "nextLift": "建议下周在ground truth完成后直接给出依赖边precision/recall的初步数字，并把纠偏动作转成明确的checklist，防止再次扩大到新场景。"
+        "read": "非常好",
+        "evidence": "有原计划/实际差距、投入时间、关键里程碑、资源规划、依赖关键路径和 token/成本；明确当前最大不确定点是继续扩展类比而不做代码、数据和对照实验，并给出下周纠偏动作。",
+        "nextLift": "建议把‘两周内决定是否扩展’的判定条件写成可检查阈值，例如依赖边 precision/recall 达到多少、PEDR 安全窗口相比固定 TTL 降低多少。"
       },
       "metacognition": {
-        "read": "元认知变化清楚：从“给结论附加confidence”上升到“维护我为什么相信这个结论、什么会推翻它、我能否观察这些变化”，并把依赖图视为自我修正的能力边界。",
-        "evidence": "周报第5节和第11节均强调，PEDR只能处理已建模依赖，依赖图不完整会让系统不知道自己应该怀疑什么；CoT's CoT 3专门讨论依赖图作为系统自我认知边界。",
-        "nextLift": "下周可将这一元认知认识落实到依赖提取的完整性评价中，例如增加“missing dependency”的 detection rate，而不仅是precision/recall。"
+        "read": "非常好",
+        "evidence": "新增理解是自我校准不只是附加 confidence，而是持续维护‘为什么相信、什么变化会推翻、是否具备观察能力’；指出依赖图决定系统能感知哪些反例，缺少依赖会导致强化无法自知的错误。",
+        "nextLift": "建议把‘依赖图完整性’可观测化：区分抽取器已发现、人工补全但未发现、以及当前无法判断是否遗漏，避免把 coverage 当成校准能力上限。"
       }
     },
     "growthOpportunities": [
-      "当前PEDR与依赖图仍在设计层，建议下周先完成最小ground truth和原型，用数字证明可行性再扩展失效场景。",
-      "预测误差函数需要避免二值版本比较，可先把role降级、owner缺失设计成两个不同风险分数的hard invalidation条件。",
-      "自动化路径中依赖抽取最容易断链，建议下周先固定一个简单SpEL/Repository实例，验证候选边能否携带完整evidence。"
+      "当前已识别最大不确定点是继续扩展 taxonomy 而无代码和数据；下周限制为两个最小场景是正确收敛，建议把两个场景的成功/失败判据先写死，再进入实现。",
+      "PEDR 的 prediction error 目前仍较抽象，建议下周即使初版粗糙，也给出 role 降级和 owner 缺失的 hard/soft 阈值与安全影响权重。",
+      "依赖恢复完整性被正确识别为算法前提，建议在 JHipster ground truth 中显式记录哪些依赖由抽取器发现、哪些由人工补全，便于统计召回边界。",
+      "价值估计有合理依据，但若要支撑 8 万判断，可补一个横向参照：若继续沿用固定 TTL 或永久缓存，典型安全窗口损失约为多少。"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "你下周的最小依赖图ground truth准备如何定义“授权必要依赖”？会不会出现人工标注也分歧？",
-        "PEDR与固定TTL的对照实验，你准备用哪个指标作为主要安全收益？unauthorized window还是false reuse？",
-        "你判断owner缺失不能靠缩短TTL修复，那在依赖抽取阶段，你打算如何发现生成时遗漏的owner依赖？"
+        "下周 JHipster 最小 ground truth 中，owner 和 tenant 依赖的纳入/排除规则你准备怎么定义？",
+        "PEDR 的 prediction error 要区分 hard/soft 时，role 降级和 policy 版本漂移分别属于哪一类？如何避免过度传播？",
+        "如果两周后依赖恢复 precision/recall 不达预期，你倾向收缩为 temporal BAC benchmark 还是依赖恢复研究？判断依据是什么？",
+        "当前价值估计 8 万，你能否用 unauthorized window、重裁决次数或误重裁决率来折算安全收益？"
       ],
       "nextWeekWatch": [
-        "是否完成一张包含route、role、owner、tenant、decision、sink的JHipster最小ground truth依赖图。",
-        "是否实现内存级PEDR原型并输出三策略在安全窗口、重裁决次数、额外开销上的至少一轮数据。",
-        "是否对“角色降级”与“owner缺失”两个场景分别验证，前者属于依赖漂移，后者属于依赖缺失。"
+        "是否真的只做两个最小场景，而不是继续增加失效类型。",
+        "CodeQL/JavaParser 抽取出的候选依赖边是否每条都带 source location 和证据，并开始统计 precision/recall。",
+        "内存级 PEDR 原型是否跑通三组对比，并记录 unauthorized window、重裁决次数和开销。",
+        "是否在周报里区分依赖恢复的已知缺失和未观测缺失，而不是用单个 coverage 指标覆盖。"
       ]
     },
     "studentFeedback": {
-      "summary": "本周你把权限缓存问题重新定义为“权限判断是否仍有资格被复用”，并提出PEDR与依赖图，这个方向很有价值；下周关键是落到最小可验证实验，让设计变成可比较的数字。",
+      "summary": "本周把权限缓存从静态 TTL 问题推进到权限判断的生命周期与自我校准，形成了清晰且可验证的下一周路径，很好。",
       "whatYouDidWell": [
-        "把TTL从“原因”降为“时间代理”，并把权限判断提升为带依赖、证据、置信度的决策记忆，认知增量清晰。",
-        "项目管理中主动记录偏差、识别关键路径和风险，并给出纠偏动作，体现了研究管理成熟度。",
-        "自动化沉淀路径具体，列出多条可落地的schema、workflow、module和benchmark。"
+        "你把权限判断建模为带依赖、版本、证据和失效规则的决策记忆，使问题从‘哪里缺检查’进入‘何时旧结论不该再被复用’，认知增量明确。",
+        "项目管理很扎实：原计划与实际差距、偏差原因、不确定点、纠偏动作和关键路径都写清楚了，并主动把下周收敛到两个最小场景。",
+        "你识别出依赖图是 PEDR 的能力边界，指出遗漏关键依赖会让系统无法产生预测误差，这是本周最有价值的方法论判断。"
       ],
       "nextStep": [
-        "下周优先完成JHipster最小依赖图ground truth，并用JavaParser/CodeQL输出候选边和源码证据，尽快得到precision/recall初值。",
-        "把PEDR原型限定在两个场景（角色降级、owner缺失），只实现内存级，先回答“能否识别依赖漂移与依赖缺失”这个根本问题，暂不扩展委托和租户场景。",
-        "为prediction error定义至少一个非二值条件，例如role降级为hard invalidation、owner绑定缺失为hard missing dependency，避免所有变化同等对待。"
+        "下周严格只做 JHipster 最小依赖图、两个失效场景和内存级 PEDR 三组对照；先写死成功/失败判据，再开始抽取和实验。",
+        "把 prediction error 的 hard/soft 条件与安全影响权重落到可计算初版，哪怕先支持 role 降级和 owner 缺失两类。",
+        "对依赖恢复结果同时报告‘抽取器发现的边’和‘人工补全的边’，避免用整体 coverage 掩盖关键依赖漏检。"
       ],
-      "suggestedRewrite": "示例：下周周报可以直接写“本周完成JHipster最小依赖图ground truth 1张，共N条边；JavaParser抽取候选边M条，其中正确K条/漏报L条；内存级PEDR在角色降级场景下 unauthorized window 从固定TTL的X分钟降到Y分钟，重裁决次数增加Z%，证明依赖感知的收益边界。”这样老师能一眼看到可验证结果。"
+      "suggestedRewrite": "下周周报可以这样写更清楚：“本周完成 JHipster ownership 样本的人工 ground truth 依赖图（共 x 个节点、y 条边），CodeQL 抽取产出 z 条候选边，其中正确 a 条、误报 b 条、漏报 c 条；PEDR 原型在 role 降级场景中 unauthorized window 由 m 秒降至 n 秒，重裁决次数为 k 次；当前未解决：owner 隐式依赖仍未被抽取器发现。”"
     },
     "evidenceLinks": [
-      "周报第1节：权限判断生命周期模型v0、五类失效场景表v0、PEDR算法草图v0、权限依赖图schema v0。",
-      "周报第3节：CoT's CoT 1-3，证据等级B/C。",
-      "周报第6-7节：题目价值与8万元估值，REFINE结论。",
-      "周报第9节：项目管理，原计划偏差、20小时投入、关键路径与纠偏动作。",
-      "周报第11节：最希望老师学到的新东西。"
+      "第1节：本周新增硬进展（生命周期模型、五类失效场景、PEDR草图、依赖图schema）",
+      "第2节：CoT 增量",
+      "第3节：CoT's CoT（尤其第3条：依赖图定义自我修正上限）",
+      "第5节：对 meta-cognition 的新理解",
+      "第6节：题目是否值得做（REFINE 建议与价值判断）",
+      "第9节：项目管理（偏差原因、不确定点、纠偏动作）",
+      "第10节：自动化科研转化路径（schema/workflow/module/benchmark）",
+      "第11节：本周最希望老师学到的新东西"
     ]
   }
 }
