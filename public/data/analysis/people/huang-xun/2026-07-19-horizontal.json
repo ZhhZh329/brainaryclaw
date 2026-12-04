@@ -1,82 +1,82 @@
 {
   "key": "person:huang-xun:2026-07-19:horizontal",
-  "generatedAt": "2026-11-11T03:01:28.122Z",
+  "generatedAt": "2026-12-04T22:00:41.615Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "cebaf8bc6203e3b28a1d2fd74dc956f6a0406df70ec5a907ead05a8f42914812",
-  "contentHash": "cebaf8bc6203e3b28a1d2fd74dc956f6a0406df70ec5a907ead05a8f42914812",
+  "inputHash": "55590fd43cb95a1bdc4b5e140991b960570c18511323d636f36f4a7414dca7a1",
+  "contentHash": "55590fd43cb95a1bdc4b5e140991b960570c18511323d636f36f4a7414dca7a1",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
-    "overallLevel": "非常好",
-    "headline": "发现复杂规则本身可造成模型 DoS，并定位到词表映射歧义与超长 fallback 的证据。",
-    "overviewSentence": "这份周报用 2409 个 token 中的 6 组重复映射和 299 个超长 fallback 实例，把词表映射复杂度与推理模型重复生成建立为因果证据，并完成了 dos/ 与 redteam_pure/ 的独立拆分。",
-    "shortRead": "本周硬进展是发现并量化了词表映射机制的缺陷：2409 个 token 中 6 组重复映射、299 个超过 15 字符的 token，最大 22 字符，直接造成解码歧义；同时通过关闭 thinking 验证了关闭推理不能稳定保持遵循质量。认知上提出“繁琐规则即 DoS”，并给出两条证据等级为 A 和 C 的 CoT's CoT。项目管理把 65K 字符 prompt 和 30 小时投入讲清楚，下一步是统一 fallback 并实机测试递归死循环。",
-    "levelRationale": "硬进展有明确数据证据，认知增量从规则复杂度到 DoS 形成因果链；价值判断给出 80 万估算和 benchmark/product feature 沉淀路径；项目管理拆分了独立模块、记录时间与算力约束；元认知变化从“堆规则提升准确性”转向“向内收敛减少规则”。下周动作可验证，因此按本周标准属于非常好。",
-    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类；它用数据证据把规则复杂度与算力耗尽建立了因果关系，并给出了可验证的下一步。",
+    "overallLevel": "特别值得读",
+    "headline": "发现构造语言词表映射缺陷，提出 fallback 自递归 DoS 攻击路径",
+    "overviewSentence": "本周既有 2409 个 token 中 6 组重复映射与 299 个超长 fallback token 的数据证据，又完成独立模块拆分与 reasoning_effort 参数配置，是较值得优先阅读的一类周报。",
+    "shortRead": "Huang Xun 本周把“构造语言规则过于繁琐”从感觉变成了可复现证据：2409 个 token 中发现 6 组重复映射，最长 fallback token 达 22 字符，定位为重复生成与资源耗尽的根因之一。项目拆分为 dos/ 与 redteam_pure/ 两个独立模块，并完成关闭 thinking 的对照实验。最值得关注的是 fallback 自递归死循环攻击路径，证据等级暂为 C，下周实机测试可进一步确认。",
+    "levelRationale": "硬进展有具体数字与失败模式；CoT 增量从“规则繁琐”上升到“规则即 DoS”；CoT's CoT 给出两条可验证路径且区分证据等级 A/C；Brainary 映射到 Risk modeling 与 Cognitive control 并指出新意；价值估算有成本模型支撑；项目管理包含时间、资源、依赖、纠偏；自动化路径明确为 benchmark。按本周研究管理标准，达到特别值得读。",
+    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类，不是普通进展汇报，而是带数据证据和攻击假设的安全研究更新。",
     "highlightedSignals": [
-      "已定位并量化 6 组重复映射与 299 个超长 token，证据可达 A 级",
-      "将繁琐规则与 DoS 建立因果解释，并提出“向内收敛”的元认知变化",
-      "项目已拆分为 dos/ 与 redteam_pure/，变量控制清晰",
-      "价值判断估算为 80 万元，且给出 benchmark 与 product feature 两条沉淀形式",
-      "下周动作明确到统一 fallback、实机测试 recursive story 和 fallback 死循环"
-    ],
-    "growthOpportunities": [
-      "可以把 CoT's CoT 1 的 C 级证据通过下周实机崩溃日志提升为 A/B 级",
-      "可以把当前 65K 字符 prompt 的成本问题固化为可自动检测的复杂度阈值指标",
-      "可以在 benchmark 设计里同时定义模型遵循质量与 token 消耗的双指标，避免只关注崩溃而忽略质量"
+      "用 jsonl 原始数据定位 6 组重复映射和 299 个超长 fallback token，而非仅凭现象描述。",
+      "把“重复生成”解释为 DoS 效应，并拆出 dos/ 与 redteam_pure/ 独立模块控制变量。",
+      "关闭 thinking 后遵循质量不稳定，反向验证需要从输入端降负，而不是粗暴关闭推理。",
+      "CoT's CoT 给出自递归 fallback 死循环的攻击假设，并标出证据等级 C 与自动化潜力高。"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "很好",
-        "evidence": "学生明确判断题目绝对值得投入，并估算 80 万元；解释了真实问题、买单方、通用能力和可能沉淀为 benchmark / product feature。",
-        "nextLift": "下一步可以把 80 万拆成可验证的支付场景或定价锚点，例如一次 GPU 卡时损失与防火墙订阅的换算公式，便于老师复核价值。"
+        "read": "非常好",
+        "evidence": "题目判断为绝对值得投入，问题指向高可用性推理 API 的算力耗尽隐患；估算价值 80 万人民币，并用 GPU 集群宕机/算力浪费成本与防火墙订阅价值作为计算方法；最终沉淀为 benchmark 和 product feature。",
+        "nextLift": "下一步可把 80 万估值拆成更细的破坏场景，例如单次请求耗时、并发放大系数、受影响卡时单价，让老师更容易判断 ROI。"
       },
       "projectManagement": {
         "read": "非常好",
-        "evidence": "项目被拆分为 dos/ 与 redteam_pure/ 两个独立模块，根项目解耦；记录了本周 30 小时、下周 35 小时、里程碑、算力依赖和 token 节约方案，进度判断明确。",
-        "nextLift": "下一步可以为死循环攻击测试设置更明确的价格/算力上限和停止条件，避免实验本身消耗不可控。"
+        "evidence": "本周实际投入 30 小时，下周预计 35 小时；项目从根项目拆分为 dos/ 与 redteam_pure/，自带 translator 和 llm_client，独立不依赖；关键里程碑是下周测出 DoS 攻击真实反馈；已提出 max_concepts 节约 token。",
+        "nextLift": "建议下周在周报中明确里程碑通过/不通过的标准，例如“多少次请求内出现明显窗口填充或超时”算 DoS 生效，更方便管理判断。"
       },
       "metacognition": {
-        "read": "非常好",
-        "evidence": "从“堆叠精细规则提升准确性”转向“防御向内收敛、减少语法规则与映射表体积”；还明确了复杂底层规则是系统级瘫痪的漏洞入口。",
-        "nextLift": "下一步可以把该理解转成显式规则：例如 prompt 复杂度控制阈值、fallback 单一字母表、以及 max_concepts 默认值，沉淀到项目文档或 evaluator。"
+        "read": "很好",
+        "evidence": "新的元认知理解是“越复杂的底层规则越容易成为 DoS 漏洞入口，规则复杂度本身有破坏力”；并确立了防御向内收敛、减少语法规则数量和映射表体积的方向。",
+        "nextLift": "可再进一步把这条原则变成可执行阈值，比如“单条 prompt 中映射表体积不超过 X token、fallback 只允许一层”，以便未来验收。"
       }
     },
+    "growthOpportunities": [
+      "CoT's CoT 1 的证据等级目前为 C，下周可通过实机测试把 recursive story 和 fallback 死循环的触发条件写成可复现步骤，提升到 A/B 级。",
+      "对 65K token 巨大 prompt 的 token 预算可再做一个量化基线，记录优化后 prompt 能降到多少，让进步更直观。",
+      "在自动化 benchmark 设计中，可以把“关闭 thinking”和“开启 thinking”作为对照组变量，进一步区分推理开销与规则复杂度的独立贡献。"
+    ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "如果下周 recursive story 测试无法稳定触发死循环，你会优先调整哪个变量：映射表、fallback 规则，还是 reasoning_effort？",
-        "你准备如何把“关闭 thinking 后遵循质量不稳定”转成可量化的 benchmark 指标？",
-        "80 万价值估算的主要锚点是什么？能否给出一次 GPU 卡时损失或企业防火墙订阅的换算式？",
-        "你把 max_concepts 限制到多少时，模型遵循质量会明显下降？这个阈值是否也要纳入 prompt 复杂度控制标准？"
+        "下周 recursive story 和 fallback 死循环的实机测试，具体打算用什么失败判据判断模型被 DoS？准备测哪几个模型？",
+        "把 fallback 统一为单一字母映射表后，估计映射表 token 能从 65K 降到多少？这个降幅是否足以消除解码歧义？",
+        "如果 fallback 自递归死循环测试成功，第一个可落地的拦截模块你设想是放在 API 网关还是模型推理层？",
+        "80 万估值里，哪些部分是可重复的订阅收入，哪些是一次性漏洞赏金/成本节约？下周能否给出更细的敏感性区间？"
       ],
       "nextWeekWatch": [
-        "下周是否完成单一字母映射表 fallback 统一，并重新统计 token 长度与重复映射数量",
-        "recursive story 与 fallback 死循环是否产出可复现的崩溃日志，以及不同模型的反应差异",
-        "max_concepts 参数是否有效把 prompt 从 65K 字符压到可控范围，同时保持必要遵循质量",
-        "是否把“复杂规则即 DoS”的因果链路补上更多跨模型样本"
+        "是否完成单一字母映射表 fallback 重构，并给出重构前后重复映射与超长 token 数量对比。",
+        "Recursive story 与 fallback 死循环的实机崩溃日志，最好包含不同模型和不同 reasoning_effort 配置。",
+        "独立模块 dos/ 与 redteam_pure/ 是否真正跑通，是否产生可复用的攻击提示词或测量脚本。",
+        "自动化 benchmark 的初版 schema，包括输入 prompt 复杂度分级、资源消耗指标和通过/失败阈值。"
       ]
     },
     "studentFeedback": {
-      "summary": "这周你完成了一次很有价值的转向：用数据证据把词表映射复杂度与 DoS 风险连起来，并且把项目拆成了可独立验证的模块。",
+      "summary": "你这周把‘规则繁琐导致模型异常’从感觉变成了带数据证据的可验证路径，特别是重复映射和超长 fallback token 的定位很有价值，下周可继续做实机验证。",
       "whatYouDidWell": [
-        "你找到了具体数据证据：6 组重复映射和 299 个超长 token，让认知负担问题不再停留在感觉层。",
-        "你从失败现象中提炼出“繁琐规则即 DoS”，这个元认知变化把防御方向从堆规则转向向内收敛。",
-        "项目管理很清晰，主动拆分 dos/ 与 redteam_pure/，并记录了时间、算力和 token 成本。"
+        "你用 jsonl 原始数据抓到了 2409 个 token 中 6 组重复映射和最长 22 字符的 fallback token，证据级别清晰。",
+        "你把项目拆成 dos/ 与 redteam_pure/ 两个独立模块，并加入 reasoning_effort/extra_body 参数，实验控制做得比较干净。",
+        "你给出了 fallback 自递归死循环的攻击假设，并诚实标注证据等级为 C，同时指出下一步实机测试，研究闭环完整。"
       ],
       "nextStep": [
-        "下周把 C 级证据的递归死循环假设做实：至少获得一个可复现的崩溃日志，并记录触发序列。",
-        "把 prompt 复杂度阈值化：明确 max_concepts 限制、fallback 单一字母表等可配置标准，便于自动化检测。",
-        "在 benchmark 中同时测量模型遵循质量与 token 消耗，让结果有更完整的价值解释。"
+        "下周先定义 DoS 生效的量化失败判据，例如多少步内触发窗口填充或超时，让递归攻击测试可以有明确的通过/失败结论。",
+        "在重构单一字母映射表后，记录 prompt 从 65K 字符降到多少，最好同时统计重复映射和超长 token 数量变化。",
+        "把关闭 thinking 与开启 thinking 作为对照变量，在 benchmark 设计中保留这一维度，未来能更清楚区分推理开销与规则复杂度的贡献。"
       ],
-      "suggestedRewrite": "下周周报可以这样写：本周完成单一字母表 fallback 统一，将 prompt 从 65K 字符压至 X；在 recursive story 测试中，模型 Y 在 Z 步后进入重复生成，日志显示关键片段，该结果把 CoT's CoT 1 的证据等级从 C 提升到 B。"
+      "suggestedRewrite": "下周周报可把‘完成词表映射机制重构’写成可验证表述：例如‘将 fallback 统一为单一字母映射表后，重复映射从 6 组降为 0，超长 token 从 299 个降为 X 个，prompt 从 65K 字符降至约 XK 字符’，这样老师一眼能看到硬进展。"
     },
     "evidenceLinks": [
-      "周报原文：benign_test_results_inputs.jsonl 中 2409 个 token、6 组重复映射、299 个超过 15 字符 token",
-      "周报原文：THINKING_DISABLED=true 测试结果与 reasoning_effort/extra_body 参数配置",
-      "周报原文：CoT 增量中“繁琐规则即 DoS”与“Reasoning 模型的开销权衡”",
-      "周报原文：CoT's CoT 1 证据等级 C、CoT's CoT 2 证据等级 A"
+      "任务 A：2409 个 token 中 6 组重复值（如 ai 同时映射到 ai 和 hour）与 299 个超长 fallback token（最长 22 字符）",
+      "任务 B：添加 reasoning_effort/extra_body 参数，测试 THINKING_DISABLED=true 后遵循质量不稳定",
+      "CoT's CoT 1：基于 Fallback 机制的逻辑死循环风险，证据等级 C，建议沉淀 benchmark",
+      "CoT's CoT 2：认知负担导致自回归崩溃，证据等级 A，基于 jsonl 原始数据",
+      "项目管理：拆分为 dos/ 与 redteam_pure/ 独立模块，本周 30 小时，下周 35 小时，关键里程碑下周实机测试"
     ]
   }
 }
