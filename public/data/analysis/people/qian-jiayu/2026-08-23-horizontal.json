@@ -1,84 +1,91 @@
 {
   "key": "person:qian-jiayu:2026-08-23:horizontal",
-  "generatedAt": "2026-11-11T18:03:18.742Z",
+  "generatedAt": "2026-12-05T20:00:57.421Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "713dcf8b5a36ebcec387447ff964944da6816ad9bf5a8c96c12daec7d83f2319",
-  "contentHash": "713dcf8b5a36ebcec387447ff964944da6816ad9bf5a8c96c12daec7d83f2319",
+  "inputHash": "101dda66492d677f684f7afe8e8fc8ce6771a28eca2e2de0e070031b9e1b274a",
+  "contentHash": "101dda66492d677f684f7afe8e8fc8ce6771a28eca2e2de0e070031b9e1b274a",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "特别值得读",
-    "headline": "把“有没有图”与“是不是这个病人的图”拆成两个正交轴，用 90 万条预测定位到多数模型只在影像存在上获益，并建成首个准确率与内容归因同时为正的路由系统。",
-    "overviewSentence": "本周以 7 个模型、90 万条预测完成 patient-specific content 审计，发现多数模型在“有图 vs 无图”上提升明显、在“本人图 vs 他人图”上几乎为零，并建成首个同时保持最佳准确率和显著正内容归因的 25% 路由系统。",
-    "shortRead": "这份周报有可复现的大规模统计证据、明确的方法论证伪、清晰的 CoT's CoT 和金额估值，项目管理也给出了三条关键路径与纠偏动作。最值得优先读的是：反事实门控败给自我报告基线被作为主结果保留，而不是隐藏；源码审计发现 360mm 固定窗口使 66.6% 病例被系统丢弃解剖信息。下周核心是完成 TOST 和 K/L 实验，并补上分项目工时/token/GPU 账本。",
-    "levelRationale": "硬进展与证据等级均达到特别值得读：900,000 条预测、case-clustered bootstrap、McNemar、Holm 校正、阳性对照证明统计管线可读出真实信号；CoT's CoT 给出 3 条新认知并区分证据等级；价值判断对三项工作分别给出 60 万、30 万、20 万的研究资产/期权估算，并明确性质不是收入；项目管理识别出关键路径、依赖和纠偏动作，且主动承认工时/token/GPU 账本尚未建立；元认知层面两次主张收缩不仅没有削弱工作，反而让剩余主张更清楚。按本周标准，这份周报属于较值得优先阅读的一类。",
-    "sameWeekPosition": "按本周研究管理标准，这份周报在硬进展、认知增量、价值判断、项目管理、元认知变化和自动化沉淀上均高于“很好”的参考线，属于较值得优先阅读的一类；老师在下一次 meeting 前值得先读原文。",
+    "headline": "内容归因审计形成强证据，主动证伪原门控方案，方法边界与论文骨架已明确。",
+    "overviewSentence": "本周用900,000条预测完成7模型内容归因审计，并把路由系统、对手源码审计与论文骨架推进到可写状态，下周动作聚焦TOST与K/L/N。",
+    "shortRead": "这份周报值得优先阅读：硬进展覆盖7个checkpoint、90个条件、900,000条预测统一验证；阳性对照与恒等式把“有没有图”和“是不是该病人的图”拆成正交轴；25%预算路由系统同时保住准确率与内容归因；对手源码审计定位了66.6%超360mm窗口问题。项目管理中已明确关键路径N/L/K，并对未建工时/token/GPU成本账本做出纠偏。下周动作清晰，尤其K失败即撤掉自适应门控。",
+    "levelRationale": "按本周研究管理标准，该周报达到特别值得读：硬进展可量化且含阳性对照；认知增量有5条可迁移CoT与3条CoT's CoT；Brainary映射到5项可沉淀能力；证据等级给出A/B/C分层；价值判断区分研究资产与期权并合计约110万元；项目管理含关键路径与纠偏；自动化沉淀列出4条可以转化为harness/module的路径；下周动作为TOST和K/L/N，具备可检验的go/no-go。因此老师应优先阅读。",
+    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
     "highlightedSignals": [
-      "7 个 checkpoint、90 个条件、900,000 条预测的统一审计；Merlin 阳性对照 +2.10pp，p=1.8e-04，证明统计管线能读出真实 patient-specific content signal。",
-      "反事实门控在匹配预算下输给自我报告 top-2 margin，仍作为决定方法边界的主结果进入正文，体现证伪优先。",
-      "源码审计确认 3DMedAgent/RadAgent 使用固定 360mm 窗口，DeepTumorVQA 中 66.6% 病例超窗，最坏丢弃 1532mm。",
-      "将准确率拆为 image-presence gain 与 patient-specific content gain 两个正交轴，解释了 ClinFusion-32B 的模型内解离。",
-      "25% 路由系统 accuracy 43.96%、content gain +1.74pp，p=2.6e-03，是当前唯一同时保住高准确率与正内容归因的方案。"
+      "7个checkpoint、90个条件、900,000条预测的统一审计，质量门parse rate=1.0000，errors=0。",
+      "阳性对照Merlin full vs wrong_case为+2.10pp，p=1.8e-04，证明统计管线可读真实patient-specific content signal。",
+      "25%路由预算系统：accuracy 43.96%，content gain +1.74pp，p=2.6e-03，且自我报告基线全面胜出反事实门控。",
+      "对手源码审计：DeepTumorVQA 660/991（66.6%）病例超360mm窗口，最坏一例丢弃1532mm。",
+      "认知增量：content gain = flip rate × w_validity，准确率与内容归因正交。",
+      "金额价值：约110万元研究资产/期权，明确为机会成本非收入。",
+      "自动化沉淀：Counterfactual Benchmark Auditor、Claim-Scope Gate、Audit-Aware Router、Evidence Provenance Memory。",
+      "下周动作：完成全部null对比的TOST，优先运行K，失败则撤掉自适应门控。"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "非常好",
-        "evidence": "任务一估为 60 万元研究资产，任务二估为 30 万元研究期权，任务三估为 20 万元研究期权，合计约 110 万元，并明确不是现金收入；题目是否值得做给出 GO 但 Method 需 REFINE；能区分正结果、负结果和期权的不同价值。",
-        "nextLift": "下一步可以把金额估值与可验证的里程碑和兑现条件绑定，比如明确哪些资产在 1 周内可验证其复用价值，避免只停留在机会成本估算。"
+        "read": "特别值得读",
+        "evidence": "第7节给出任务一60万元、任务二30万元、任务三20万元，合计约110万元的研究资产/期权；明确为机会成本而非已实现收入；并给出计算方法和参考依据，没有把内部资产误写为现金收入。",
+        "nextLift": "下一步可以把金额估计与K/L验证结果、成本账本绑定，使期权价值在9/25全文前有可复核条件。"
       },
       "projectManagement": {
         "read": "非常好",
-        "evidence": "三个项目分别给出当前阶段、原计划 vs 实际、关键路径、依赖和纠偏动作；项目四暂停扩张并说明原因；对 K/L/N 设定最小可验证动作和 go/no-go；主动承认未建立精确分项目工时/token/GPU 时长账本，并提出下周开始记录。",
-        "nextLift": "下一周可把“开始记录”落到具体字段和责任人，形成每项目可引用的 wall-clock、GPU-hours、token 和失败原因表，让管理判断更可量化。"
+        "evidence": "第9节四个项目均给出阶段、原计划vs实际、关键路径、里程碑、资源依赖和纠偏动作；例如ICLR摘要9/19、全文9/25，关键路径N/L/K；同时承认未建立分项目工时/token/GPU成本账本。",
+        "nextLift": "下周可补充wall-clock、GPU-hours、API/token与失败原因账本，并把纠偏动作写成可检查的manifest，而非仅文字说明。"
       },
       "metacognition": {
-        "read": "非常好",
-        "evidence": "清楚写出两次主张收缩：五种取景推翻输入修正、门控消融推翻 CEW 优势；提出 falsification-first 规则：null claim 必须有阳性对照和等价性检验、核心消融失败自动触发 RESCOPE；CoT's CoT 3 识别出不同层级信号不可外推。",
-        "nextLift": "下一步可把 claim-scope checker 和 falsification gate 从周报总结固化为实验脚本或模板，让“失败触发 RESCOPE”不必依赖人工判断。"
+        "read": "特别值得读",
+        "evidence": "第3节CoT's CoT 3和第5节记录两次主张收缩；提出可自动化规则：新方法必须有匹配预算的最便宜基线，null claim必须有阳性对照和TOST，每条主张必须记录适用层级，核心消融失败自动触发RESCOPE；并沉淀为falsification-first research controller、claim ledger、go/no-go monitor。",
+        "nextLift": "下周可以把这些规则变成一张具体的claim ledger表，标出每条主张的适用层级、证伪条件、当前证据等级和K/L后动作，作为论文附录草稿。"
       }
     },
     "growthOpportunities": [
-      "可把金额估值拆成“可验证资产 / 研究期权 / 已避免成本”三类，并分别对应下周能复核的证据节点。",
-      "可建立分项目工时/token/GPU 账本，使项目管理中的“未建立账本”在本周成为可行动的第一条记录。",
-      "可把 CoT's CoT 中的 claim-scope 与 falsification gate 转成可执行检查清单，挂到每条主张和消融实验出口。",
-      "可在 3DMedAgent 本体被阻塞时，更明确地把“设计模式复现版”与“复现原系统”的证据边界写进下周任务。"
+      "工时、token与GPU成本账本仍未建立，下周补上后，金额价值的内部资产估算会更有依据。",
+      "当前外推证据集中于DeepTumorVQA腹部CT，可通过第三条视觉通路L和TOST把外推边界写清。",
+      "3DMedAgent本体实验受外部依赖阻塞，可优先用设计模式复现版降低阻塞影响。",
+      "金额价值属于机会成本/期权，不是现金收入，可在论文与会议材料中继续明确边界。"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "TOST 完成后，如果部分模型刚好落在 δ=1pp 边界内，你计划如何调整审计结论，以避免把等价性证据说过头？",
-        "K 视图内门控若失败，Method 节的最小可发表边界是什么？如何确保论文不依赖被证伪的自适应门控叙述？",
-        "你的 110 万研究资产/期权估算里，哪些部分可以在一周内通过可复用 artifact 或外部团队引用验证？",
-        "你准备怎样把 claim ledger 和 evidence provenance memory 落到具体实验脚本，而不是停留在周报总结？"
+        "下周TOST的δ=1pp预注册是否已写入实验记录？N结果能否在8/31前冻结Instrument/Audit主表？",
+        "如果K失败，你撤掉自适应门控后，25%路由系统的核心贡献是否只保留为审计驱动的通路选择？这会不会影响方法线投稿价值？",
+        "你自己估计的110万元研究资产中，哪一部分在ICLR截稿前能转化为可被外部复核的artifact？",
+        "3DMedAgent设计模式复现版和“复现原系统”的边界，你打算如何在论文中陈述，以避免过度攻击或过度声明？",
+        "自我报告top-2 margin基线是否已有与反事实门控匹配预算和前向次数的完整统计？若K不显著，是否要固定25%预算作为主结果？"
       ],
       "nextWeekWatch": [
-        "TOST 是否按预注册边界 δ=1pp 报告，并区分等价性 null 与“证据不足”的表述。",
-        "第三视觉通路 L 是否复现 patient-specific content gain；如果不成，是否把方法主张收缩为审计驱动路由。",
-        "K 失败时是否立即触发 RESCOPE，停止继续优化 CEW 或类似门控。",
-        "分项目工时/token/GPU 账本是否真的开始记录，至少给出第一周可引用的数量。"
+        "观察N/TOST是否按时完成，主表是否在8/31前冻结。",
+        "观察K和L是否按计划运行，尤其L是否能复现出非零patient-specific content gain。",
+        "观察是否开始记录分项目wall-clock、GPU-hours、API/token和失败原因账本。",
+        "观察反事实门控失败是否被写进论文limitations，而不是继续保留为方法创新。"
       ]
     },
     "studentFeedback": {
-      "summary": "这份周报在硬进展、证据分级和方法论自我纠偏上都达到了本周特别值得优先阅读的水平，尤其是 presence/content 正交化与反事实门控证伪两个动作很有说服力。",
+      "summary": "本周你在内容归因审计、路由系统与主动证伪上形成了清晰且可写论文的证据链，下一步可以把TOST、K/L/N和成本账本落地，方法边界会更完整。",
       "whatYouDidWell": [
-        "你完成了 7 个模型、90 万条预测的统一审计，并用 Merlin 阳性对照证明统计管线能读出真实 patient-specific content signal。",
-        "你没有把不利结果藏起来，而是把反事实门控输给自我报告基线作为决定方法边界的主结果，体现了证伪优先。",
-        "你把研究资产估算、title 判断和自动化落地路径写得很清楚，便于团队判断哪些可以复用、哪些是期权。"
+        "把“有没有图”与“是不是该病人的图”拆成正交指标，并用阳性对照和90万条预测建立强审计证据。",
+        "主动证伪原反事实门控，及时收缩主张，体现清晰的go/no-go判断。",
+        "把审计指标用于通路选择，得到25%预算下同时保住准确率和内容归因的系统，并完成对手源码审计与论文骨架。"
       ],
       "nextStep": [
-        "下一步优先完成所有 null 对比的 TOST，并以第三视觉通路 L 作为方法普适性的证据门槛。",
-        "建立分项目工时/token/GPU 账本，让项目管理中识别到的可补之处在本周被真实记录，而不是只写下周计划。",
-        "把 claim-scope 和 falsification gate 沉淀为可执行脚本或检查清单，使失败触发 RESCOPE 成为流程默认动作。"
+        "下周完成全部null对比的TOST，把预注册δ=1pp和阳性对照放到同一manifest。",
+        "优先运行K，明确视图内门控信号；若K失败，立即撤掉自适应门控主张，报告审计驱动路由的最小贡献。",
+        "建立分项目工时/token/GPU成本账本，使金额价值从估算变为可复核。"
       ],
-      "suggestedRewrite": "下周周报可以这样写：“本周完成了 N 个 TOST 对比，边界 δ=1pp，其中 X 个条件的等价性结论成立；K 实验结果是……（若失败，则已触发 RESCOPE，停止自适应门控主张）；三项目工时/GPU/token 账本已记录，并给出可引用的数量。”"
+      "suggestedRewrite": "下周周报开头可先写一句本周决策：'若K失败则撤掉自适应门控；审计主结果将在8/31前冻结'，然后按TOST、K/L/N和成本账本三条主线报告结果、证据等级和下一步go/no-go。"
     },
     "evidenceLinks": [
-      "任务一硬进展：7 个 checkpoint、90 个条件、900,000 条预测；Merlin full vs wrong_case +2.10pp，p=1.8e-04。",
-      "任务二硬进展：25% 路由系统 accuracy 43.96%，content gain +1.74pp，p=2.6e-03；反事实门控消融输给自我报告。",
-      "任务三硬进展：DeepTumorVQA 991 例中 660/991 超 360mm 窗口，最坏丢弃 1532mm。",
-      "CoT's CoT 证据等级：A、A/B、B、C 分级，并说明跨通路普适性待验证。",
-      "项目管理部分：明确 N 是审计写作关键路径，L 决定外推强度；下周开始记录工时/token/GPU 账本。"
+      "周报第1节：完成7个checkpoint、90个条件、900,000条预测统一审计；parse rate=1.0000，errors=0。",
+      "周报第1节：Merlin阳性对照full vs wrong_case为+2.10pp，p=1.8e-04；25%路由系统accuracy 43.96%，content gain +1.74pp，p=2.6e-03。",
+      "周报第1节：ClinFusion-32B拿掉体数据掉1.64pp，换别人体数据仅-0.25pp（p=0.64），证明体数据存在不等于内容被使用。",
+      "周报第1节：对手源码审计确认DeepTumorVQA 660/991（66.6%）超360mm窗口，最坏一例丢弃1532mm。",
+      "周报第2、3、5节：content gain = flip rate × w_validity；两次主张收缩；meta-cognition可自动化规则。",
+      "周报第7节：金额价值合计约110万元，明确为研究资产/期权而非现金收入。",
+      "周报第9节：项目管理列出关键路径N/L/K，并发现工时/token/GPU成本账本缺口。",
+      "周报第10节：四条自动化科研转化路径：Counterfactual Benchmark Auditor、Claim-Scope Gate、Audit-Aware Router、Evidence Provenance Memory。"
     ]
   }
 }
