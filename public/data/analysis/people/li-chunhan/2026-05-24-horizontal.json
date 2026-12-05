@@ -1,84 +1,80 @@
 {
   "key": "person:li-chunhan:2026-05-24:horizontal",
-  "generatedAt": "2026-11-11T10:01:45.127Z",
+  "generatedAt": "2026-12-05T06:03:08.801Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "78ac3cbdac3e2dd8d26cafe0a467c08878a59548fed9ec78de26876f70e0872f",
-  "contentHash": "78ac3cbdac3e2dd8d26cafe0a467c08878a59548fed9ec78de26876f70e0872f",
+  "inputHash": "62d73175386e82756dabaaf3b8344511ba4dfe19e58c44119b218f327c5cc94a",
+  "contentHash": "62d73175386e82756dabaaf3b8344511ba4dfe19e58c44119b218f327c5cc94a",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "特别值得读",
-    "headline": "多尺度视觉特征按粒度分层 + adapter-only 强约束实验，LMEE-Bench 提升约 5pt 且验证视觉表征瓶颈",
-    "overviewSentence": "本周以四路粒度分层视觉特征框架和 adapter-only 实验在 LMEE-Bench 上取得约 5 个点提升，并沉淀出粒度 × failure 映射与干净归因协议。",
-    "shortRead": "本周 Li Chunhan 完成多尺度视觉特征框架搭建，落地 DINOv3+SigLIP adapter-only 训练，在 LMEE-Bench 上总分提升约 5pt，Attribute 类提升最显著；同时提出按输出粒度组织特征、adapter-only 干净归因、failure-driven 标签生成等认知增量，并给出明确的自动化科研转化门槛。",
-    "levelRationale": "该周报具备硬进展（LMEE-Bench +5pt 且 Attribute 类提升最大）、认知增量（粒度分层、adapter-only 归因、failure-driven 验证）、元认知突破（meta-cognition 训练标签可由 probing 自动生成）、清晰的价值判断与项目管理，证据等级为 B 且有可复现实验支撑，属于本周标准下较值得优先阅读的一类。",
-    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
+    "headline": "以 adapter-only 干净归因拿到 LMEE-Bench 约 +5pt，并将多尺度视觉特征按输出粒度映射到 failure 类",
+    "overviewSentence": "本周李淳涵在 LMEE-Bench 上通过冻结主 ViT/LLM、仅训练 DINOv3+SigLIP adapter 取得约 +5pt 提升，Attribute 类提升最显著，并把多尺度视觉特征按像素/区域/token/图像粒度组织为可独立消融的四路框架。",
+    "shortRead": "硬进展：LMEE-Bench 总分从 76.33% 提升至约 81.46%，仅训 adapter。认知增量：多尺度视觉特征按输出粒度组织而非按模型名称；adapter-only 训练是干净归因协议；Attribute 提升验证上周短板假设。元认知：通道置信度需要粒度×failure 类矩阵的先验，训练标签可由 failure-driven probing 自动生成。项目管理：阶段为“实验→模块化收敛”，下周计划清晰，投入时间约 30h/32h。价值判断：给出多尺度框架约 100 万、adapter-only 实验约 80 万的估值，但需要进一步区分可复用资产与一次性实验成本。",
+    "levelRationale": "这份周报达到特别值得读，因为它把硬进展、认知增量和元认知变化三者串成一条干净证据链：在冻结主 ViT 与 LLM 的强约束下，仅训 adapter 带来约 +5pt 且 Attribute 类提升最大，不仅验证了上周 failure-driven 判断，还沉淀出按粒度组织多尺度特征和 adapter-only 归因协议两条可复用方法。价值判断有成本拆解，项目管理阶段和下周计划明确，向老师传递了一个可执行的下一步：四路融合后的梯度消融与通道置信度落地。",
+    "sameWeekPosition": "按本周研究管理标准，这份周报属于较值得优先阅读的一类；不与其他同学进行点名比较。",
     "highlightedSignals": [
-      "LMEE-Bench 总分约 +5pt，Attribute 类提升最显著，且在主 ViT 与 LLM 全冻结、仅训 adapter 的强约束下达成",
-      "多尺度视觉特征按输出粒度（像素/区域/token/图像）组织，而非按模型名称堆叠，每一路对应一类 failure",
-      "adapter-only 训练被明确定义为干净归因协议，排除了调参假涨点嫌疑",
-      "meta-cognition 训练标签可由 failure-driven probing 自动生成，通道置信度需要粒度 × failure 矩阵的实测证据作为先验",
-      "自动化科研转化门槛被清晰拆解为粒度 × failure 矩阵自动 probing 与 adapter 结构自动选型"
+      "在冻结主 ViT 与 LLM 的情况下，仅训 adapter 取得 LMEE-Bench 约 +5pt，提升归因干净，排除调参假涨点嫌疑。",
+      "把多尺度视觉特征从“按模型名称”改为“按输出粒度（像素/区域/token/图像）”组织，使每一路直接对应一类 failure。",
+      "从 Attribute 类提升最大得到反向信号，认为当前 RynnBrain 自带 ViT 在细粒度属性上欠表征，DINOv3 patch token 补齐了这一短板。",
+      "将 meta-cognition 的通道置信度先验与 failure-driven probing 自动生成训练标签联系起来，为落地提供路径。",
+      "价值判断给出约 100 万 + 80 万的估值，并区分框架资产与单次实验收益，说明不是纯定性的乐观判断。",
+      "下周计划包含四路融合后的梯度消融和通道置信度 head，能形成完整的 failure 类 × 特征源矩阵。"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "价值判断非常清晰，将多尺度视觉特征框架与 adapter 落地分别估值为 100 万与 80 万人民币，并给出可复用性理由。",
-        "evidence": "报告估值：多尺度视觉特征框架约 100 万人民币（2 名工程 × 2 月 × 月成本 5–6 万）；DINOv3+SigLIP adapter 训练约 80 万人民币（1 名工程 × 1.5 月 + GPU 成本）；指出 failure-driven 路径首次跑出可量化收益。",
-        "nextLift": "可进一步把估值与四路全通后的预期分数提升绑定，例如给出‘若四路融合后 LMEE-Bench 总分达到 X，则整体估值可上调至 Y’的量化锚点，便于老师在 meeting 中快速判断投入节奏。"
+        "read": "非常好",
+        "evidence": "学生把多尺度视觉特征框架估值约 100 万人民币，把 DINOv3+SigLIP adapter 训练及 +5pt 结果估值约 80 万人民币，并给出了工程成本拆解和收益定位：前者是可复用的 perception 基础设施，后者是 failure-driven 路径的首次可量化验证。",
+        "nextLift": "下一步可以进一步区分“可复用资产”与“一次性实验成本”，并对标已有开源/商业方案的成本差；例如把四路框架拆成可单独授权或复用的模块分别估值，会让金额判断更有说服力。"
       },
       "projectManagement": {
-        "read": "项目管理节奏清晰，阶段定义为‘实验→模块化收敛’，本周与下周任务衔接紧密，时间投入明确。",
-        "evidence": "本周完成框架草案、DINOv3+SigLIP adapter 训练、LMEE-Bench 端到端评测；下周计划接入 SAM 与 RynnBrain 检测框 overlay、四路融合重测、做四路 vs 三路 vs 两路 vs 单路梯度消融；本周投入约 30h，下周约 32h。",
-        "nextLift": "可在下周计划中增加一个‘如果四路融合后总分不升反降或单路负贡献’的应对预案，并标记哪些消融实验是必做、哪些是可选项，便于 meeting 时对齐优先级。"
+        "read": "非常好",
+        "evidence": "当前阶段写为“实验→模块化收敛”，时间规划明确：本周完成框架草案、adapter 训练和 LMEE-Bench 评测；下周完成 SAM 和 RynnBrain overlay 通路接入、四路融合重测和梯度消融。投入时间约 30h/32h，颗粒度足够。",
+        "nextLift": "下周计划里可以增加一个“关键结果门槛”和降级方案，例如四路融合后若总分未达到某一整理阈值，优先保留哪一路、先砍哪一路；这样能避免把所有通路无条件并入后失去可解释性。"
       },
       "metacognition": {
-        "read": "元认知出现实质跃迁：从上周的‘事前选路’进化为用 failure-driven probing 自动生成通道置信度训练标签，并且有本周 Attribute 类提升的反向信号支撑。",
-        "evidence": "报告指出 meta-cognition 的通道置信度不能只靠 confidence head 学习，而需要粒度 × failure 类矩阵上的实测可解释证据作为先验；训练标签可由 failure-driven probing 自动生成；本周 DINOv3 patch token 补齐 Attribute 类的事实提供了具体反向信号。",
-        "nextLift": "可尝试在下周把该 insight 落地成一个小型探测实验：用本周已标注的 failure case 生成通道置信度伪标签，并观察一个简单 head 是否收敛，从而把元认知理解从概念推向可验证协议。"
+        "read": "特别值得读",
+        "evidence": "本周对 meta-cognition 的理解从“事前选路”推进到“通道置信度依赖粒度×failure类矩阵的实测先验”，并指出训练标签可由 failure-driven probing 自动生成。这是把失败归因直接转化为元认知训练信号的重要增量。",
+        "nextLift": "下一步把“通道置信度显式 head”的最小训练实验写进下周计划，包括训练标签的生成脚本、输入特征和验证方式；这样可以把本周的洞察变成可复现证据，而不是停留在想法层。"
       }
     },
     "growthOpportunities": [
-      "在外部基准（如 EmbodiedQA / OpenEQA）上交叉验证 Attribute 类提升，避免单一 LMEE-Bench 上的过拟合解释。",
-      "把粒度 × failure 矩阵的自动 probing 具体化为一个最小可行 agent 脚本，验证自动化科研转化的门槛是否可降低。",
-      "将 adapter-only 协议固化为后续每路特征加入时的标准消融基线，并纳入实验记录模板或 SOP。",
-      "为下周的四路融合准备特征冲突诊断方案，例如通过逐路加入观察每路净贡献，避免只报总分。"
+      "可以在下周周报中补上 LMEE-Bench 各类别细分数字，尤其是 Attribute/Counting/Relationship 的提升是否一致，避免出现“具体数字以最终复跑为准”这种信息缺口。",
+      "四路融合后的梯度消融可以提前设计停止规则：如果某一路的边际贡献小于设定阈值，就记录为负例并解释原因，而不是全部保留。",
+      "自动化科研转化中提到的“粒度×failure矩阵自动probing”和“adapter结构自动选型”可以拆成一个小型脚本/流程的首版，哪怕只是日志级记录，也会让 agent 沉淀更可追踪。"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "你在强冻结约束下拿到 +5pt，如何排除训练子集过拟合？Attribute 类提升是否准备在外部基准上二次验证？",
-        "四路融合时如果出现单路负贡献或总分下降，你会怎么归因和取舍？有没有事先定义的停止/继续标准？",
-        "你给出的 100 万和 80 万估值，是在什么假设下？如果只保留 DINOv3 一路，估值会降到多少？",
-        "meta-cognition 的 failure-driven probing 标签生成，下周能不能先跑一个 10 样本的 toy 实验，看看通道置信度 head 是否可训练？",
-        "粒度 × failure 矩阵的自动化 probing，你打算用哪种弱监督信号？LMEE-Bench 的 failure 归档是否已结构化？"
+        "下周四路融合的梯度消融里，你预计哪一路对 Attribute 的边际贡献最大？如果四路合并后总分未达到预期阈值，你会优先砍掉哪一路以保持解释性？",
+        "通道置信度 head 的训练标签具体怎么从 failure-driven probing 生成？请给一个最小样例：一次失败 case 如何被转成一条训练样本？",
+        "你给出的 100 万和 80 万估值，如果对外合作，你会优先转让哪一项？为什么？",
+        "本周只报告了总分提升，能否在下周把 Counting/Relationship/Attribute 各类别细分数字补齐，并用同一协议复跑一次？",
+        "如果下周 EmbodiedQA 或 OpenEQA 上交叉验证结果不及预期，你会怎样修正“视觉表征是瓶颈”的判断？"
       ],
       "nextWeekWatch": [
-        "四路融合后的 LMEE-Bench 全量重测结果，尤其是 Relationship / Counting 是否如预期被 SAM 与检测框 overlay 压低。",
-        "粒度 × failure 矩阵的实测版本是否形成，并可用于后续模块加法决策。",
-        "meta-cognition 显式 head 的训练标签生成方案是否有可复现的最小实现。",
-        "外部基准上的交叉验证是否启动，以避免单一 bench 过拟合。"
+        "SAM 区域级 VQA 通路接入后的单路收益，以及它对 Relationship 类失败的实际压低效果",
+        "RynnBrain 检测框 overlay 通路对 Location/Counting 的影响",
+        "四路融合后的梯度消融矩阵，尤其是每路单独移除后的总分变化",
+        "通道置信度 head 的初版训练结果，包括训练标签生成方式和混淆矩阵",
+        "LMEE-Bench 各子类别的具体分数变化，以及是否用同一 adapter-only 协议复现"
       ]
     },
     "studentFeedback": {
-      "summary": "本周你在强冻结约束下用 adapter-only 实验把 LMEE-Bench 提升约 5pt，并且把多尺度视觉特征按粒度组织，证据链清晰，值得肯定。",
+      "summary": "本周你用 adapter-only 的强约束实验把视觉表征瓶颈验证得很干净，约 +5pt 且 Attribute 类提升最大，这是非常值得继续深挖的一步。",
       "whatYouDidWell": [
-        "把四路特征源按输出粒度分层，而不是按模型名称堆叠，使每一路都能独立对接一类 failure，解释力大幅增强。",
-        "用 adapter-only 强约束实验，使 +5pt 的提升几乎只能归因于额外特征信息增益，归因干净，避免了调参假涨点。",
-        "将 meta-cognition 从概念推进到可由 failure-driven probing 生成训练标签的可操作路径，并且有本周 Attribute 类提升的反向信号支撑。"
+        "你把多尺度视觉特征按输出粒度（像素/区域/token/图像）组织而不是按模型名称，让每一条通路都能独立解释和消融。",
+        "你冻结主 ViT 和 LLM、只训 adapter 是干净归因的标准设计，+5pt 的可信度和可复现性都较高。",
+        "你没有停留在实验数字，而是把 Attribute 提升最大反推为 meta-cognition 的通道置信度先验，并指出可用 failure-driven probing 自动生成训练标签，这是很有价值的跨层连接。"
       ],
       "nextStep": [
-        "建议立即安排外部基准（EmbodiedQA / OpenEQA）交叉验证，确认 Attribute 类提升的泛化性。",
-        "在四路融合前，先为每一路接入设定可量化的停止/继续标准，避免融合后难以归因。",
-        "把本周围绕粒度 × failure 的 mapping 固化成一张可维护的表，后续每加一路都更新一行。"
+        "下周四路融合后，把每一路单路增益和梯度消融后的 LMEE-Bench 各子类数字落表，让读者能直接看到哪一路补齐哪一类失败。",
+        "为四路融合设定一个明确收益门槛或降级规则，例如阈值以下就报告负例并保留解释性，而不是把四条通路都默认保留。",
+        "把通道置信度 head 的标签生成脚本写一个最小可复现版本，并在周报里放一个失败 case 到训练样本的示例。"
       ],
-      "suggestedRewrite": "下周周报建议把实验结果中的类别细分数字直接列出（而非写“具体类别数字以最终复跑为准”），并附上一张‘通路—粒度—failure 类—接入状态—LMEE 分数变化’的表格，例如：DINOv3 接入后 Attribute 类从 X 提升到 Y，这样老师能一眼看到每路特征的净贡献。"
+      "suggestedRewrite": "下周周报可以这样写：“四路融合后的 LMEE-Bench 总分从 76.33% 提升到 __%（实测），其中 SAM 通路单独贡献 __pt，RynnBrain overlay 单独贡献 __pt；Attribute 分项从 __% 到 __%，Counting 从 __% 到 __%，Relationship 从 __% 到 __%。若不满足阈值，我计划保留 __ 路并解释原因。”这样既给出可复算证据，也保留了决策规则。"
     },
-    "evidenceLinks": [
-      "周报第 12.3 节：LMEE-Bench 基线 76.33%，本周 DINOv3+SigLIP adapter 约 81.46%（+5pt），Attribute 类提升最显著。",
-      "周报第 12.1 节：四路特征源表，按 SAM/RynnBrain ViT/DINOv3/CLIP-SigLIP 对应像素/区域/token/图像粒度，并标注主要目标 failure 类。",
-      "周报第 3 节 CoT's CoT：三条认知增量均给出证据等级 B，其中 adapter-only 归因与 Attribute 提升验证短板归因均有本周直接观测。",
-      "周报第 5 节：meta-cognition 新理解，指出通道置信度需要粒度 × failure 矩阵实测证据作为先验，训练标签可由 failure-driven probing 自动生成。"
-    ]
+    "evidenceLinks": []
   }
 }
