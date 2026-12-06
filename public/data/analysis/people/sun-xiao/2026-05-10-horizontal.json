@@ -1,81 +1,74 @@
 {
   "key": "person:sun-xiao:2026-05-10:horizontal",
-  "generatedAt": "2026-11-12T03:04:11.452Z",
+  "generatedAt": "2026-12-06T07:01:47.491Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "0911be4f4527aaf0178308b1122c71c70be9a4a0ea6de9a0c3a046faa9c617da",
-  "contentHash": "0911be4f4527aaf0178308b1122c71c70be9a4a0ea6de9a0c3a046faa9c617da",
+  "inputHash": "5aa23a4e5c6a03564fac30b18ad62f4165beca8a6fcca294be74ba76d283a1cc",
+  "contentHash": "5aa23a4e5c6a03564fac30b18ad62f4165beca8a6fcca294be74ba76d283a1cc",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "非常好",
-    "headline": "从 schema 定版到 runtime 验收的工程化推进",
-    "overviewSentence": "本周周报把 strict action schema 从离线定版推进到 runtime 接入，并将 communication 重构为 source-grounded content-selection intervention，明确了下周最小验收路径，工程与实验边界清晰，值得优先阅读。",
-    "shortRead": "本周核心进展是：strict non-comm action schema 已从离线设计推进到 benchmark_v4 runtime 可验收规格，明确 action_id/action_name、argument_slots、semantic_payload、apply adapter 和 diagnostic summary 必须同链路对齐；communication 侧从旧 schema id 重构为 13 个 general content-selection strategies，固定 same action 与 S_after_action 下比较不同内容机制对后续 action trajectory 的影响。项目管理给出了 BPT 1 case × repeat 1 的最小验证路径，并识别了六类旧路径残留失败模式。下周关键是先用 trace 证明旧 candidate/mask/communication 路径已退出，再决定扩展 family。",
-    "levelRationale": "这份周报达到“非常好”的等级：硬进展明确且可验收，认知增量清晰，尤其是 CoT’s CoT 指出的 runtime 因果边界验证和 communication 干预变量控制具有方法论价值；项目管理的时间、成本、依赖和纠偏动作完整；下周动作聚焦最小回归，避免了过早大规模 benchmark。尚未到“特别值得读”的主要原因是本周没有正式 benchmark 结果或可报告的实验数据，仍处于规格与验收准备阶段，但按本周标准属于较值得优先阅读的一类。",
-    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
+    "headline": "strict action schema 进入 runtime 验收规格，communication 重构为可干预的 content-selection strategy",
+    "overviewSentence": "本周将 strict action schema 推进到可验收的 runtime 接入规格，并完成 communication 的 source-grounded 策略重构，属于较值得优先阅读的一类。",
+    "shortRead": "本周硬进展集中在两个主线：一是把 strict non-comm action schema v4 从离线定版推进到 benchmark_v4 runtime 接入，明确 direct schema two-call 和反残留验收；二是将 communication 从旧 schema id 重构为 13 个 general content-selection strategies，并在 BPT pilot 中定位多类失败模式。周报包含清晰的 CoT 增量、CoT's CoT、项目管理与自动化路径，但尚未进入正式结果分析，仍处于最小验收前置阶段。",
+    "levelRationale": "报告将 action 与 communication 的工程口径推到代码可验收粒度，识别出六类具体失败模式，沉淀了 schema-source trace contract 和 pragmatic influence strategy registry 方法资产；元认知上明确真正的比较对象是同一 action 与 S_after_action 下不同 content-selection policy 对后续 trajectory 的影响；项目管理给出清晰的最小验收路径与成本控制，自动化转化门槛具体到当前卡点。但由于本周产出为规格与调试证据，尚未完成 benchmark 结果验证，故给予“非常好”。",
+    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类：硬进展明确、认知增量有方法论深度，且项目管理与自动化意识强，证据来自 pilot 输出而非空泛描述。",
     "highlightedSignals": [
-      "strict action schema runtime 接入规格明确到代码可验收粒度，要求 family_action_schema.json 作为唯一来源",
-      "communication 从 baseline/grounding 等粗 schema id 重构为 13 个 source-grounded content-selection strategies",
-      "明确六类 direct-schema 接入失败模式与旧 candidate/mask 路径残留风险",
-      "给出下周 BPT 1 case × 13 communication strategies × rollout repeat 1 的最小验收设计",
-      "CoT’s CoT 定位到 runtime 因果边界验证与 communication 干预变量控制，并提出 trace 可证明已改的原则"
+      "strict action schema 从离线定版推进到 runtime 接入，要求 loader/prompt/apply/summary/branch 同链验证",
+      "communication 从 style/verbalization 重构为 source-grounded content-selection strategy，生成 13 个 general strategies",
+      "CoT's CoT 指出 schema 设计不等于 runtime 执行，需 trace 反向证明；communication 策略空间需是 general mechanism 而非语气",
+      "BPT pilot 定位六类 action 失败模式和六类 communication 失败模式，提供 bug 清单",
+      "沉淀 schema-source trace contract 和 CommunicationStrategyRegistry 方法资产",
+      "项目管理和下周动作细化到 1 case × repeat=1 × 13 strategies 的最小验收"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "很好",
-        "evidence": "周报第6节单独判断题目价值，指出其解决 social/business multi-agent benchmark 中 communication 变量不可控的问题；受益方包括 agent benchmark、企业流程 agent、多智能体协作与 AI eval/safety；该结构可迁移到其他 social/business interaction benchmark；若 communication 只停留在 style 则后续实验会失真，因此值得继续做。",
-        "nextLift": "可进一步把“谁会买单”具体到可验证的 adoption 场景，例如写出哪个下游 benchmark 或企业内部流程会因该能力直接降低多少改造成本或提升多少可解释性，这会让价值判断更有说服力。"
+        "read": "非常好",
+        "evidence": "周报明确该题目解决 social/business multi-agent benchmark 中 communication 变量不可控问题，受益方包括 agent benchmark/企业流程/多智能体协作/评估安全团队；判断为通用 benchmark 基建而非局部优化，可迁移到其他交互 benchmark；单独结论为“值得继续做”，并给出若做成可沉淀的模块清单。",
+        "nextLift": "可进一步将“谁会买单”细化为可验证的指标或场景，例如明确某个评估任务上 communication 影响轨迹的预期效应量，让价值判断更可量化。"
       },
       "projectManagement": {
         "read": "非常好",
-        "evidence": "周报第7节给出两条主线的阶段、时间规划、资源、依赖关系、Token/成本规划和纠偏动作；下周最小验证动作为 BPT 1 case × repeat 1，并明确“先验证 runtime 链路是否干净，再决定扩展”，成本控制意识强。",
-        "nextLift": "可以把 Codex 修改的验收命令进一步固化成脚本，并设定“旧路径残留即失败”的明确 pass/fail 门槛，减少人工逐项判断；同时为 13 个 strategy 预设 source unavailable 时的 fallback 分支标准。"
+        "evidence": "两个项目主线分开管理，每个都有当前阶段、时间规划、资源规划、依赖关键路径、Token 成本规划、进度判断和纠偏动作；下周成本严格控制为 BPT 1 case, repeat=1, 2×2 policy, 13 strategies，不扩大规模；纠偏动作具体到检查 --help、CLI choices、trace 字段和 leakage。",
+        "nextLift": "可增加一个短小的验收清单（checklist）用于 self-check，将“旧路径是否删干净”的验证步骤显式写在周报中，便于下周直接勾选。"
       },
       "metacognition": {
-        "read": "非常好",
-        "evidence": "周报 CoT、CoT’s CoT 与 meta-cognition 部分均体现了从“代码自报已改”到“trace 可证明已改”的元认知跃迁；并把 communication 变量重新定义为 source-grounded content-selection intervention，而非 style/utterance 生成；真正可复用的 social agent benchmark 基建是 strict action schema → direct action selection/apply → theory-backed communication strategy → branch intervention → trajectory-level diagnostics 的强约束链。",
-        "nextLift": "可以尝试把这一元认知进一步写成可复用的认知检查清单，例如每次 runtime 改动后必须验证的六个 trace 字段（action_schema_source、selected_action、apply result、communication source、summary 口径、direct_schema_mode），纳入自动化科研流程。"
+        "read": "特别值得读",
+        "evidence": "元认知理解从“有 schema 和 utterance generator”提升到“必须让 trace 证明边界被执行”，明确真正的比较对象是固定 action/S_after_action 下不同 content_selection_policy 对 partner trajectory 的影响；并识别出自动化科研系统常把“写了 schema”误认为“运行时遵守 schema”的陷阱。",
+        "nextLift": "可进一步将这一理解抽象为一条可复用的研究原则，写进项目假设或实验设计模板，例如“任何 intervention 边界都必须有运行级证据”，从而减少未来重复纠偏。"
       }
     },
-    "growthOpportunities": [
-      "可以把散落在周报中的失败模式和纠偏动作沉淀成一份 trace 验收 checklist，下周每跑一个 rollout 就逐项打分，而不是只看日志摘要。",
-      "在正式 benchmark 前先建立 trace 一致性基线，将旧路径残留是否为零作为唯一的 go/no-go 判据，再决定是否扩展到 RA/WBD family。",
-      "对 13 个 communication strategy 的 source unavailable 情况预设 fallback 分组标准，保持 branch 中 action/state 不变，只替换 content_selection_policy。"
-    ],
+    "growthOpportunities": "可以进一步把 strategy 的 source availability 和 fallback 条件量化，以便下周回归时快速归类策略可用性；也可以把当前 BPT pilot 的调试结论整理成一个内部分享笔记，沉淀给后续接入其他 family 时复用。",
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "在下周 BPT 1 case 最小验收中，你最希望先看到哪一条 trace 证据来证明旧 candidate/mask 路径已经退出？为什么是它？",
-        "13 个 communication strategy 中，如果某几个 strategy 经常 source unavailable，你会按什么标准把它们归入后续的减少策略集，而不是继续加标签？",
-        "你提到 communication 影响后续 action 的核心实验，是否已经定义了最小的可接受 effect size 或轨迹差异判据？"
+        "这次 BPT pilot 中最能证明旧路径已清除的一条 trace 证据是什么？",
+        "13 个 communication strategies 中，哪几个在 Bargaining 场景最可能产生可观测的 trajectory 差异？",
+        "如果下周 1 case regression 出现 source unavailable 或 fallback，你预定义的分组策略是什么？",
+        "从 action schema 到 communication strategy 的这条链路里，你目前认为最脆弱、最需要我协助判断的环节是哪一个？"
       ],
       "nextWeekWatch": [
-        "CLI choices 是否只剩 --communication-strategy-ids，且 --communication-schema-ids 已彻底删除。",
-        "BPT pilot 的 rollout_record 与 diagnostic_summary 中是否不再出现旧 admissible_candidates、旧 schema id 与 key-value leakage。",
-        "13 个 strategy 的 source grounding 和 private-goal 过滤是否在 utterance 与 summary 中均通过。"
+        "BPT 1 case 的 strict action schema 是否真正被读取，action_id/action_name 对齐",
+        "13 个 communication strategies 的 source grounding 与 utterance guard 是否生效",
+        "summary/branch/utterance 中是否不再出现旧 schema/candidate/mask 残留",
+        "strategy-level branch 是否真正按 strategy id 展开而非 neutral_comm"
       ]
     },
     "studentFeedback": {
-      "summary": "你本周把 action schema 从离线定版推进到 runtime 可验收，并把 communication 重构为内容选择干预，工作重心和验收口径都很清楚；下一步可以在最小回归中把“旧路径已退出”验证成可复用的自动化证据。",
+      "summary": "本周你把工作从 schema 定版推进到 runtime 验收规格，并把 communication 重构为可干预的 content-selection strategy，研究管理和工程意识非常清晰，下一步只需用小规模回归证明链路干净。",
       "whatYouDidWell": [
-        "你把 strict action schema 接入的硬进展落到 action_id/action_name、semantic_payload、apply adapter 和 diagnostic summary 同一条链路，可验收性很强。",
-        "你把 communication 从 style/persona 纠正为 source-grounded content-selection strategy，并用 13 个 general mechanism 固定干预变量，实验设计更干净。",
-        "项目管理上你明确了下周 BPT 1 case × repeat 1 的最小验证路径，并控制了成本和规模，避免过早大规模跑 benchmark。"
+        "你把 action schema 的接入要求细化到代码可验收粒度，并明确唯一 schema 来源和 two-call 流程，这是硬进展。",
+        "你识别出六类 action 失败模式和六类 communication 失败模式，没有停留在设计层，而是用 BPT pilot 输出作为证据。",
+        "你沉淀了 schema-source trace contract 和 CommunicationStrategyRegistry 方法资产，自动化转化路径明确。"
       ],
       "nextStep": [
-        "建议把本周发现的六类失败模式和纠偏动作固化成一份 trace 验收 checklist，下周每跑一个 rollout 就逐项打分，而不是只看日志摘要。",
-        "在 communication strategy 验收中，可先给每个 strategy 预设 source unavailable 时的 fallback 分支写法，确保不影响 action/state 的固定条件。",
-        "下周结束后，可以尝试把“旧路径残留是否为零”作为唯一的 go/no-go 判据，再决定是否扩展到 RA/WBD family。"
+        "下周先完成 BPT 1 case × repeat=1 的最小回归，按你列出的检查点逐项验证，不要急于扩大规模。",
+        "如果某些 strategy 出现 source unavailable 或 fallback，记录分组条件并在周报中给出策略分组建议。",
+        "把本周的 bug 清单和验收命令整理成一个可复用 checklist，方便后续 family 接入时直接使用。"
       ],
-      "suggestedRewrite": "例如下周周报可这样写：‘本周完成 BPT 1 case × 13 strategies × repeat 1 的 trace 验收。通过 --help 确认仅存在 --communication-strategy-ids；在 rollout_record 中检查 13 个 strategy 的 selected_content_selection_policy 均等于 requested strategy；在 diagnostic_summary 中确认 private_partner_goal_exposed 和 utterance key-value leakage 为零。共发现 X 个旧路径残留，已通过 Y 项修改消除，最后给出 RA/WBD 的扩展条件。’"
+      "suggestedRewrite": "下周周报可以这样写更清楚：先列出【本周已完成】的验收清单（如：action_schema_source 已对齐、13 strategies registry 已生成、BPT pilot bug 清单已关闭），再用表格列出【最小回归结果】：每个 strategy 是否 source-grounded、是否触发 fallback、summary 是否无旧路径残留，最后给出【下一步扩 family 的门槛条件】。"
     },
-    "evidenceLinks": [
-      "周报原文（2026-05-10）",
-      "strict_noncomm_v4_full 目录下的 family_action_schema.json",
-      "Bargaining pilot 输出与 diagnostic zip",
-      "CommunicationStrategySchema registry 设计文档",
-      "下周 BPT 1 case × 13 strategies × repeat 1 运行配置"
-    ]
+    "evidenceLinks": "BPT pilot 输出与 diagnostic zip；strict_noncomm_v4_full 12 family schema；13 CommunicationStrategySchema registry；六类 action failure modes 与六类 communication failure modes；schema-source trace contract 与 CommunicationStrategyRegistry 方法资产；下周 BPT 1 case × 13 strategies × repeat 1 配置。"
   }
 }
