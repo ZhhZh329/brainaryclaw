@@ -1,81 +1,86 @@
 {
   "key": "person:wu-zhangfa:2026-05-31:horizontal",
-  "generatedAt": "2026-11-12T09:02:41.450Z",
+  "generatedAt": "2026-12-07T02:03:59.059Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "5b5a3641f9a4fd54750ad83ca61f6e53c97fb72d06a5ff53a1da194653ae36d4",
-  "contentHash": "5b5a3641f9a4fd54750ad83ca61f6e53c97fb72d06a5ff53a1da194653ae36d4",
+  "inputHash": "8d479618919fc2eaec2abc4ee0b42841d76c4efebbd8b64103c92df3f8fb52e5",
+  "contentHash": "8d479618919fc2eaec2abc4ee0b42841d76c4efebbd8b64103c92df3f8fb52e5",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "特别值得读",
-    "headline": "从死代码审计到最小有效机制：FlowSCAN 非对称鲁棒防御正式版确认",
-    "overviewSentence": "本周周报把 FlowSCAN 训练代码审计到可发表口径，确认非对称防御的真实主线并删除无效模块，硬进展、认知增量与自动化沉淀都达到特别值得读的水平。",
-    "shortRead": "本周 Wu Zhangfa 以代码审计为核心，确认 FlowSCAN 当前真实训练目标为 L_rank + λ_cons L_cons_adv + λ_adv L_adv，纠正了 L_cons 系数的理解偏差，确认异常增强与 PMC 未实际生效，并删除相关死代码，形成正式精简版。进一步澄清训练是非对称防御、测试是标准物理约束鲁棒评估。下周计划跑正式版主实验与最小消融，并同步修改论文方法与算法伪代码。周报的证据质量、认知增量、Brainary 映射和项目管理都达到特别值得读水平。",
-    "levelRationale": "这份周报在硬进展（代码审计与正式版整理）、认知增量（存在不等于生效、系数实际追踪）、Brainary 映射（三个自动化审计 agent）、元认知变化（最小有效机制、代码-公式-解释闭环）上都有显著产出，并且给出可执行的实验与写作计划。其证据质量高，有具体代码、参数和公式核对，能直接支撑论文一致性与后续审稿。因此评为特别值得读。",
-    "sameWeekPosition": "按本周研究管理标准，这份周报属于较值得优先阅读的一类，尤其适合作为代码-论文一致性审计的参考样本。",
+    "headline": "训练目标审计与正式精简版落定，确认非对称防御真实机制",
+    "overviewSentence": "本周通过逐行审计确认 FlowSCAN 实际训练目标为 L_rank + L_cons_adv + L_adv，删除 PMC 与异常增强死代码，并沉淀出多个可自动化审计能力。",
+    "shortRead": "该周报完成了从代码到论文的关键对齐：确认当前 loss 公式、纠正一致性系数、删除无效模块，并明确提出非对称防御机制。认知增量清晰，下周实验计划具体可执行。",
+    "levelRationale": "该周报在硬进展、认知增量、价值判断、项目管理、元认知变化等维度均达到高位。它不是简单记录完成事项，而是完成了一次代码-论文-方法表述的闭环审计，纠正了两个关键误解，并沉淀出三个可自动化的 Brainary agent。虽然尚未产生新实验数据，但对后续实验和论文写作的决策价值很高，因此按本周标准属于特别值得读的一类。",
+    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类，其代码审计深度和可复用资产沉淀明显高于普通进度记录。",
     "highlightedSignals": [
-      "逐行审计确认当前 loss 结构，纠正 L_cons 实际系数从“0.1×2.0”到“2.0”的理解偏差。",
-      "删除 PMC、异常增强与无效 consistency schedule，形成更聚焦的正式训练版本。",
-      "澄清训练是非对称防御、测试是标准物理约束评估，避免论文表述错误。",
-      "沉淀 Dead-Code-to-Method Auditor、Loss Coefficient Tracer、Defense-Mechanism Explainer 三个 Brainary 能力。",
-      "给出下周三组最小消融和系数消融设计，并同步论文修改计划。"
+      "逐行确认实际训练目标为 L_rank + λ_cons L_cons_adv + λ_adv L_adv，且 L_cons 是 adversarial consistency 而非 clean consistency。",
+      "纠正 ADV_CONS_LAMBDA 实际系数问题：原以为 0.2，实际执行 2.0，并调整为 0.2。",
+      "决定删除 L_PMC，理由包括实验贡献不明显、可能压缩正常多模态结构、hidden anomaly 风险。",
+      "清理异常增强和无效 consistency schedule 等死代码，形成正式精简版。",
+      "明确提出 selective authorization-based asymmetric adversarial defense，并区分训练防御与标准鲁棒评估。",
+      "抽象出 Dead-Code-to-Method Auditor、Loss Coefficient Tracer、Defense-Mechanism Explainer 三个 Brainary agent。",
+      "下周最小消融设计清晰：Formal / w/o cons / w/o adv，并辅以 λ_cons 敏感性验证。"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "非常好",
-        "evidence": "本周对科研资产给出 6000–9000 元保守估值，并分层说明代码审计、正式精简版整理、机制解释、消融规划和 Brainary 抽象的替代成本；同时重新定义删除 PMC 后的创新点，使方法价值更聚焦。",
-        "nextLift": "当前价值判断偏重机制解释，下周可用消融结果把价值锚定到可观测收益上，例如用 w/o cons 与 formal 的性能差证明 adversarial consistency 的实际贡献。"
+        "read": "很好",
+        "evidence": "本周给出 6000–9000 元保守估值，分项包括代码审计、精简整理、机制解释、消融规划、Brainary 工作流抽象，并注明为替代成本而非论文最终价值。",
+        "nextLift": "等主实验和消融数据出来后，可将金额估值与实验增益绑定，形成更硬的价值判断。"
       },
       "projectManagement": {
-        "read": "特别值得读",
-        "evidence": "下周动作被拆成正式版主实验、最小消融表、论文方法同步、算法伪代码检查四类，且有明确的指标关注点和优先级；对系数消融给出了 0.0/0.2/1.0 的对比逻辑。",
-        "nextLift": "可增加里程碑和风险预案，例如若 w/o cons 与 formal 差异不大，论文主张如何收敛；也可把论文同步任务设为与实验并行的硬截止。"
+        "read": "很好",
+        "evidence": "清理死代码、删除无效参数、统一代码与论文口径，并制定下周最小可验证动作（主实验、消融、论文同步修改、算法伪代码检查）。",
+        "nextLift": "建议建立实验版本和验证清单，把代码审计结论、消融顺序、论文修改项纳入同一跟踪表，降低执行遗漏。"
       },
       "metacognition": {
         "read": "特别值得读",
-        "evidence": "提炼出“配置存在≠机制生效”“loss 系数必须按实际代码解释”“复杂方法应回到最小有效机制”“代码-公式-解释闭环”四条可复用原则，并明确其论文可信度意义。",
-        "nextLift": "可把这些元认知规则写成可自动执行的检查清单，并在后续其他模型或模块上复用，形成稳定的研究审计习惯。"
+        "evidence": "本周记录了多条元认知新理解：代码中存在变量不等于生效机制；删掉无效模块有时更强；复杂方法要回到最小有效机制；论文可信度来自代码-公式-解释闭环。",
+        "nextLift": "可把这些原则固化为可复用的代码审计 rules 或 checklist，并在下一次代码-论文对齐时自动触发。"
       }
     },
     "growthOpportunities": [
-      "当前结论主要基于代码推理，尚未有本周新增实验数据支撑；下周需要跑出正式版与消融结果，把机制判断转化为可引用的性能证据。",
-      "论文方法部分与算法伪代码尚未实际修改，建议先完成一版 diff，标出删除/新增表述，降低遗漏风险。",
-      "金额估值可进一步细化，例如区分“审计工时”与“可复用工具资产”，避免估值口径过宽。"
+      "目前硬进展主要来自代码审计，尚无新实验数据；下周主实验和消融结果是验证这些判断的关键。",
+      "ADV_CONS_LAMBDA=0.2 的设定仍需通过最小实验确认，建议在结果出来前不要完全定稿方法部分。",
+      "代码审计规则和 Brainary agent 目前只是概念，下一步可做成 checklist 或脚本，形成更直接的自动化沉淀。"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "你如何确保下周正式版实验能区分 robust 提升来自 L_adv 还是 L_cons_adv？",
-        "如果 w/o cons 和 w/o adv 实验结果与预期不符，你准备如何调整论文主张？",
-        "删除 PMC 后，方法创新点是否会因过于简化而失去 novelty？你如何论证不对称授权的足够性？",
-        "关于 ADV_CONS_LAMBDA=0.2 的选择，你是否有先验或小规模搜索计划？",
-        "你打算何时把代码-公式-伪代码闭环交给合作者或老师核对？"
+        "正式精简版主实验预计何时跑完？先给我们看 clean 和 PGD-20 的 AUC/AUPR/F1 是否可行？",
+        "ADV_CONS_LAMBDA 从 2.0 调到 0.2 的依据是什么？是否已经和 λ=0.0、1.0 做过快验？",
+        "删除 PMC 后，论文创新点重写是否已有提纲？reliable negative selective assignment 是否仍然作为重要机制保留描述？",
+        "Dead-Code-to-Method Auditor 和 Loss Coefficient Tracer 的最小实现，你打算用脚本还是手工清单先落地？"
       ],
       "nextWeekWatch": [
-        "正式版主实验是否按计划跑完并记录 Clean/PGD/AutoAttack 指标。",
-        "最小消融是否完成，尤其 w/o cons 与 formal 的性能差。",
-        "论文方法部分是否同步删除 PMC 和 clean consistency 描述。",
-        "算法伪代码是否与精简代码完全一致，尤其是 PGD 授权样本和 loss 顺序。",
-        "是否在周报中提供实验数据截图或表格，而非仅描述计划。"
+        "是否按计划完成 formal / w/o cons / w/o adv 三组最小消融，并给出关键指标。",
+        "论文方法部分是否同步删除 PMC 核心地位，并把 clean consistency 表述清除。",
+        "是否产出 ADV_CONS_LAMBDA 的敏感性表格或对比数据。",
+        "是否将本周代码审计结论固化为 checklist 或可复用脚本。"
       ]
     },
     "studentFeedback": {
-      "summary": "本周你在训练代码审计和正式版精简上做得很扎实，尤其是把“代码里存在”和“实验里生效”区分开，并沉淀为可复用审计原则，这让后续论文和实验都更稳。",
+      "summary": "本周你对训练代码的逐行审计和机制澄清做得非常扎实，周报信息密度高，值得优先讨论。",
       "whatYouDidWell": [
-        "逐行审计确认实际 loss 表达式，纠正了系数理解偏差，避免论文硬伤。",
-        "删除 PMC、异常增强等无效/死代码，让方法核心更聚焦，提高了论文一致性。",
-        "将经验抽象为 Dead-Code-to-Method Auditor、Loss Coefficient Tracer 等 Brainary 能力，体现了可复用的科研资产积累。"
+        "准确区分了代码中存在的变量和实验中生效的机制，并据此删除 PMC 与异常增强死代码，降低了论文不一致风险。",
+        "把非对称防御从攻击列表问题提升到训练授权机制问题，形成更准确、更有创新性的方法表述。",
+        "主动完成金额估值和 Brainary agent 抽象，体现了把研究工作转化为可复用资产的意识。"
       ],
       "nextStep": [
-        "下周跑完正式版和最小消融，用数据验证删除 PMC 后性能是否稳定，并记录关键指标变化。",
-        "同步更新方法部分、算法伪代码，确保与精简代码完全对齐。",
-        "对不建议进入主表的消融，也要保留证据，方便应对审稿人质询。"
+        "下周先跑正式精简版主实验，优先获取 clean 与 PGD-20 的 AUC/AUPR/F1，再决定是否继续调整 λ_cons。",
+        "把 ADV_CONS_LAMBDA 的 0.0 / 0.2 / 1.0 对比结果写进周报，并注明 clean/robust trade-off。",
+        "将 Dead-Code-to-Method Auditor 的追踪规则整理成一个可复用清单，至少在项目文档中记录 config→call→loss→backward 四步。"
       ],
-      "suggestedRewrite": "建议下周周报以“实验证据表 + 代码/论文差异清单 + 关键决策依据”为主线，例如先贴出 Formal/w/o cons/w/o adv 三组 AUC/AUPR/F1 对比表，再写“由于 w/o cons 在 PGD-20 下 AUPR 下降 X%，确认 L_cons_adv 有效”，最后列出方法部分已修改段落和尚未对齐的伪代码行，这样读者能快速判断进展。"
+      "suggestedRewrite": "下周周报可以这样写：先给出一张‘代码追踪结论表’，列出每个模块是否被调用、是否进入 loss、实际系数；然后展示主实验和消融结果；最后用‘已确认机制—待验证机制—删除机制’三段式总结，便于快速判断下一步。"
     },
     "evidenceLinks": [
-      "周报 rawText：一、二、五、六、七、八节"
+      "一、本周最重要的 1–3 个主线任务",
+      "五、CoT’s CoT：本周真正的认知增量",
+      "六、和 Brainary 的关联",
+      "七、对 meta-cognition 的新的理解",
+      "八、价值观总结：金额估算",
+      "四、下周最小可验证动作"
     ]
   }
 }
