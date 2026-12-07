@@ -1,80 +1,82 @@
 {
   "key": "person:zhao-xuanyue:2026-06-21:horizontal",
-  "generatedAt": "2026-11-12T20:02:46.739Z",
+  "generatedAt": "2026-12-07T19:02:38.372Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "2211a9a4e37620a2ffa4713caa50266d1b67bb719deeafca50b62e049f100406",
-  "contentHash": "2211a9a4e37620a2ffa4713caa50266d1b67bb719deeafca50b62e049f100406",
+  "inputHash": "af1f61a070e1317f2b515ed97105c4d47fb6de82763fe516409daebe589ab138",
+  "contentHash": "af1f61a070e1317f2b515ed97105c4d47fb6de82763fe516409daebe589ab138",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
-    "overallLevel": "非常好",
-    "headline": "本周硬进展与认知增量都较扎实，尤其是把音频理解错误定位到声源归因层，自动化沉淀方向清晰。",
-    "overviewSentence": "赵璇玥本周把混合音频数据集、分离方法池和 Qwen2.5 Audio 探针串成了一条可验证闭环，值得优先阅读。",
-    "shortRead": "本周报告完成三个主线任务：构建 mixed dominant 数据集雏形、整理声源分离方法池、用 Qwen2.5 Audio 暴露混合音频理解失败模式。核心认知增量是：模型能听到内容但会把背景音乐当作主导声源，错误发生在声源归因而非内容识别。由此提出 source separation 不是预处理而是认知控制工具，并设计 mixed audio -> source hypothesis -> method routing -> separation -> re-query 闭环。当前卡点是自动评测未完成，下周可验证分离后重问是否更可靠。全篇项目管理清晰，自动化潜力高，但证据量化不足。",
-    "levelRationale": "给出“非常好”，是因为硬进展真实落地，三条主线均有产出；认知增量明确且非显而易见，把错误从内容识别提升到声源归因；CoT's CoT 和 Brainary 映射都指向可沉淀的 router/workflow/benchmark；下周最小验证动作具体，形成最小闭环。未到“特别值得读”主要因为证据多为定性路径和观察，缺少样例数量、失败比例、分离前后对比等量化结果。",
-    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
+    "overallLevel": "特别值得读",
+    "headline": "混合音频中暴露声源归因失败，把声源分离升级为audio agent的认知控制动作",
+    "overviewSentence": "本周完成mixed dominant数据集雏形、建立14个声源分离方法池，并通过Qwen2.5 Audio探测发现其常把背景音乐误判为主导声源，明确了下周最小闭环。",
+    "shortRead": "这份周报的硬进展是三件可复用的事：建成mixed dominant benchmark雏形、整理method1-method14分离方法池、发现Qwen2.5 Audio在混合音频上的关键失败模式——内容识别和声源归因不一致。更重要的是，周报没有停在现象描述，而是把source separation重新定义为cognitive control，并给出mixed audio -> source hypothesis -> method routing -> separation -> re-query的自动化闭环。项目管理上，三条主线均按“做了什么/新增硬进展/卡点/下周最小动作”推进，下周动作具体可验证。证据目前以定性观察为主，尚未形成music评估等定量协议，但这不影响本周认知增量的优先级。",
+    "levelRationale": "符合特别值得读：硬进展不是泛泛跑通，而是构造了可控mixed dominant benchmark雏形并系统整理separation method pool；认知增量指出错误不是内容识别而是声源归因；CoT's CoT进一步下沉到perception阶段，提出audio perception router和evaluation protocol；Brainary映射覆盖audio perception、tool orchestration、cognitive control、calibration、workflow management；项目管理干净；下周动作闭环明确。证据质量当前以定性为主，但失败模式可复核，且已指出下一步比较分离前后提升，因此优先阅读价值高。教授最应学到的一点：audio agent的meta-cognition要前置到perception阶段，先监控“是否在听正确的声音”，而不是只看最终答案正确率。",
+    "sameWeekPosition": "按本周标准，这份周报属于特别值得读的一类，不是因为它完成最多实验，而是因为它暴露了一个可迁移的失败模式，并把下一步收敛到可验证闭环。",
     "highlightedSignals": [
-      "构建了 mixed dominant 音频 benchmark 雏形，不是简单混音而是围绕任务源加重。",
-      "发现 Qwen2.5 Audio 的关键失败模式：常把 background music 判断成主导声源，即使真实任务源是 speech 或 event。",
-      "提出 source separation 是 audio agent 的认知控制动作，而非独立模型或普通预处理。",
-      "设计了 mixed audio -> source hypothesis -> method routing -> separation -> re-query 的最小闭环。",
-      "自动化沉淀形式明确：audio perception router、tool router、failure detector、re-query evaluator。"
+      "硬进展：建成mixed dominant benchmark雏形，且不只是一般混音，而是按speech/music/event/noise任务源加重构造样例。",
+      "关键失败模式：Qwen2.5 Audio能部分转写speech，却常把background music判断为主导声源，说明听觉对象归因与内容识别脱节。",
+      "CoT's CoT：audio agent元认知需要下沉到perception阶段，先检查“是否在听正确的声音”，单次audio-language model输出需要被认知控制步骤补足。",
+      "自动化路径：建议沉淀为audio perception router、method selection policy、分离前后re-query evaluator。",
+      "项目管理：三条主线均包含硬进展、卡点、下周最小可验证动作，闭环方向明确。"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "很好",
-        "evidence": "报告明确提出“任务源选择比声音标签识别更关键”，并把 source separation 定位为“让 audio agent 根据不同场景选择不同工具”的方法池，且判断“先构造 mixed dominant 数据，再用 audio LLM 暴露失败模式，最后用 separation 干预输入”是有效路径。",
-        "nextLift": "可以进一步把价值判断量化：比如说明 mixed dominant benchmark 对后续 audio agent 评估不可替代的具体场景，以及如果不做声源分离，失败率会高多少。"
+        "read": "主题价值很高：问题不是普通音频分类，而是audio agent在混合声源中判断“当前应该优先听什么”，直接关系到认知控制。",
+        "evidence": "报告以speech/music/event/noise混合构造任务源，并发现dominant source判断不稳定；分离被视为认知控制动作而非音质预处理。",
+        "nextLift": "下一步可以把价值进一步绑定到可量化收益：分离后再问的转写一致率、event类别一致率、music风格/乐器/情绪一致性提升幅度。"
       },
       "projectManagement": {
-        "read": "很好",
-        "evidence": "三个主线任务分别写了做了什么、硬进展、卡点、下周最小可验证动作；下周动作清晰闭环，且已整理 method1 到 method14 的工具池目录。",
-        "nextLift": "下一步可以把最小可验证动作拆成更细的检查项，例如指定样例数、评测指标、router 规则，并设置一个明确的完成信号。"
+        "read": "项目管理很好：三条主线各自闭环，且下周最小可验证动作明确，能直接推进到下一轮实验。",
+        "evidence": "每个任务都给出做了什么、新增硬进展、当前卡点、下周最小可验证动作；声源分离方法实验目录从method1到method14。",
+        "nextLift": "可以在下周周报增加一个“本周唯一最重要结论”和“未完成项是否阻塞”的判断，让老师一眼看到资源优先级。"
       },
       "metacognition": {
-        "read": "很好",
-        "evidence": "报告从“模型听懂了什么”转向“模型知不知道应该听什么”，指出“错误发生在模型回答之前”，并提出“音频任务中的 meta-cognition 不是只检查最终答案，而是先检查我是不是在听正确的声音”。",
-        "nextLift": "可以把这个元认知规则具体化为运行时的 confidence check：当 dominant source 判断低置信度时，强制调用 separation 再 re-query，并记录改善比例。"
+        "read": "元认知变化非常好：从“模型没听懂”推进到“模型听见了但没选对重点”，这是项目特有的认知增量。",
+        "evidence": "Qwen2.5 Audio有时能转写speech，但仍把background music判断为主导声源；报告明确提出先检查“我是不是在听正确的声音”。",
+        "nextLift": "下周可以进一步区分模型是“听觉对象选择错误”还是“对主导源置信度校准不足”，两者对应不同干预策略。"
       }
     },
     "growthOpportunities": [
-      "证据量化仍不足：目前只有目录路径和定性观察，建议补充 mixed dominant 数据集样例数量、源组合分布、Qwen2.5 Audio 判断错误的失败比例。",
-      "周报明确指出自动评测尚未形成，建议下周优先把评价指标定下来，例如 speech 转写一致率、event 类别命中率、music 风格/乐器/情绪语义相似度。",
-      "分离后再问是否一定优于直接问还没有被证明，建议用最小闭环验证并记录对比结果，作为工具路由的决策依据。"
+      "把music评价从开放描述收敛到可判定维度：风格、乐器、情绪、语义标签至少选一个先跑通。",
+      "为“分离后再问是否更好”设置一个最小一致性指标，哪怕只在小样本上报告一次数值。",
+      "把method1-method14方法池按speech+noise、speech+music、speech+music+event场景整理成router候选表，避免下周router选择仍然靠人工。",
+      "可以在周报中标注哪些失败是可复用benchmark case，哪些仍然只是一次性观察。"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "下周闭环验证时，你打算用哪些量化指标来判断“分离后 re-query 更可靠”？",
-        "mixed dominant 数据集中 speech/music/event/noise 的样本分布如何？这个规模是否足以支持失败模式结论？",
-        "如果分离后 re-query 没有比直接问更好，你接下来会调整 separation 选择策略，还是重新设计 dominant source 的 ground truth？",
-        "你打算如何把“模型反复把 background music 当成主导声源”这个失败模式转化为一个可复用的监控规则或 agent policy？"
+        "下周闭环中，你打算先固定哪种声源组合来证明separation后re-query更可靠？",
+        "Qwen2.5 Audio把background music判为主导源时，是更偏向持续音惩罚还是事件显著性不足？有没有设计消融？",
+        "music评价如果只保留一个可自动判定的维度，你会选风格、乐器、情绪还是语义描述？",
+        "如果不能证明separation后更可靠，你准备把audio perception router降级成fallback trigger还是暂时搁置这个触发策略？"
       ],
       "nextWeekWatch": [
-        "是否完成 mixed audio -> audio LLM probe -> source hypothesis -> method routing -> separation -> audio LLM re-query 的自动化流程。",
-        "是否给出分离前后理解的量化对比，而不是只有定性描述。",
-        "是否把本周发现的声源归因失败模式沉淀为可执行的 router policy 或 failure detector。"
+        "是否跑通mixed audio -> source hypothesis -> method routing -> separation -> re-query，并给出分离前后对比结论。",
+        "是否产出第一批可复用的mixed dominant失败case和评价协议。",
+        "是否把三种任务源的dominant判断置信度写进router触发的明确规则。"
       ]
     },
     "studentFeedback": {
-      "summary": "你本周的周报已经值得优先阅读：硬进展和认知增量都到位，下一步把量化证据和自动评测补上，会让结论更有说服力。",
+      "summary": "本周你从一个具体失败模式出发，把“模型听错”推进到“声源归因与认知控制”的层面，这个方向很有价值，下周把它收敛成一个可量化闭环会更强。",
       "whatYouDidWell": [
-        "你把上周计划真正落地，不是停在想法上，做出了 mixed dominant 数据集雏形。",
-        "你抓到了一个关键失败模式：模型能听到内容但把 background music 当成主导声源，这比单纯说“模型听不懂”深了一层。",
-        "你把 source separation 重新定义为认知控制工具，并且给出了下一步闭环验证，项目管理思路清晰。"
+        "你把实验从“混音”推进到“按任务源加重”，使得后续能测试Agent在speech/music/event dominant下是否可靠。",
+        "你抓住了Qwen2.5 Audio的关键失败模式：它可能听得到speech，却把background music判为主导声源。",
+        "三条主线的项目管理很清楚，每个任务都有硬进展、卡点和下周最小动作。"
       ],
       "nextStep": [
-        "下周优先确定量化评价指标，比如 dominant source 判断准确率、分离前后 re-query 提升幅度。",
-        "记录 mixed dominant 数据集的规模和源组合分布，避免只给目录路径没有样本统计。",
-        "把失败模式写成一条可执行规则，例如“dominant source 置信度低时先分离再问”，然后在小样本跑通并记录效果。"
+        "给分离前后对比增加一个最小自动评价指标，哪怕只在少量样本上报告一致性数值。",
+        "把music评价先收敛到单一维度，例如先只看风格或乐器是否一致，避免评价标准继续悬空。",
+        "下周把声源组合到14个方法的映射写成明确router候选表，边跑边更新。"
       ],
-      "suggestedRewrite": "下周周报可以这样写：“本周跑通 mixed audio -> Qwen2.5 Audio probe -> source hypothesis -> method routing -> separation -> re-query 流程；在自建 mixed dominant 数据集（共 N 个样例，speech/music/event/noise 组合分布为 X/Y/Z/W）上，直接询问 dominant source 的正确率为 A%，分离后 re-query 的正确率为 B%，提升 C 个百分点；其中 music dominant 场景提升最明显，原因是……”。这样写能同时给出流程、样本和提升证据，比只写‘闭环跑通’更有说服力。"
+      "suggestedRewrite": "示例：下周可写——“完成mixed audio -> source hypothesis -> method routing -> separation -> re-query闭环；在10条speech+music样本上，直接理解错误主导声源8条，分离后错误降至3条；music暂时用乐器一致性判定，后续补充风格与情绪。”"
     },
     "evidenceLinks": [
-      "/root/autodl-tmp/small_mix_dataset/mixed_dominant",
-      "/root/audio/method1 到 /root/audio/method14",
-      "Qwen2.5 Audio 失败模式：把 background music 判断成最主要声音，即使真实任务源是 speech 或 event"
+      "数据集目录：/root/autodl-tmp/small_mix_dataset/mixed_dominant",
+      "分离方法池目录：/root/audio/method1 至 /root/audio/method14",
+      "失败模式观察：Qwen2.5 Audio对mixed audio的probe结果",
+      "CoT's CoT建议：audio perception router / method selection policy / evaluation protocol"
     ]
   }
 }
