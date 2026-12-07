@@ -1,84 +1,82 @@
 {
   "key": "person:xie-maoyi:2026-04-19:horizontal",
-  "generatedAt": "2026-11-12T10:02:41.215Z",
+  "generatedAt": "2026-12-07T04:02:23.571Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "829737252e84cc0e2c910a6948ed126e0b46089ce1d56fa2f2c2ac471f0a789f",
-  "contentHash": "829737252e84cc0e2c910a6948ed126e0b46089ce1d56fa2f2c2ac471f0a789f",
+  "inputHash": "3aedd17fb16607f23a51e53e83c327f04ae1c0cfc0080dcff7670f65d3ef1690",
+  "contentHash": "3aedd17fb16607f23a51e53e83c327f04ae1c0cfc0080dcff7670f65d3ef1690",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
     "overallLevel": "特别值得读",
-    "headline": "从calltree数据增强转向bug-type aware reasoning，在RC不在BT的子集上把Top-10从3.7%提升到59.3%，并抽象出信息可见性与推理引导两层问题。",
-    "overviewSentence": "本周完成65个kernel crash bugs系统分析，证明瓶颈不是模型能力而是信息缺失，并借bug-type prompt把非BT场景Top-10从3.7%提升到59.3%，同时沉淀出coverage/reasoning两段式研究框架。",
-    "shortRead": "本周硬进展突出：完成65 bugs评估，发现RC不在BT时baseline几乎失效（Top-10约3.7%）；phased calltree保留率81%，但单独只把Top-10提到18.5%；最关键的是引入bug-type specific prompt后，27个RC-in-CT bugs的Top-10提升到59.3%，Top-1从0到18.5%。负结果清晰：RC已在BT时calltree无提升甚至略降，说明calltree价值是条件性的。项目管理出现重要纠偏：从数据增强转向推理机制。下周动作具体：聚焦6个失败case、建立decision rule、调整MAX_PHASES。CoT's CoT证据等级A，抽象出信息覆盖与候选空间推理两层，适合优先阅读。",
-    "levelRationale": "这份周报达到特别值得读：硬进展有可复核数字，证据等级A；证伪路径明确（calltree不是普遍提升）；认知增量清晰，把问题从“给更多trace”重构为“信息是否可见+如何在候选空间推理”；CoT's CoT抽象出可沉淀的benchmark、decision module、candidate pruning；项目管理有里程碑、投入约40小时、纠偏方向合理；价值判断给出金额估算并指出可写论文信号。下周动作不是泛泛而谈，而是针对6个失败case和MAX_PHASES的窄动作。",
-    "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
+    "headline": "Bug-Type aware reasoning 将 RC-not-in-BT 的 Top-10 从 3.7% 提升到 59.3%，并确立“信息覆盖 vs 推理选择”的研究框架。",
+    "overviewSentence": "本周完成65个内核crash bugs的系统实验，发现calltree仅在RC不在backtrace时有条件价值，真正带来提升的是bug-type specific prompt，Top-10从3.7%提升到59.3%，并抽象出覆盖与推理分离的关键认知。",
+    "shortRead": "这份周报有清晰硬进展、明确认知增量和可沉淀的CoT's CoT。学生把fault localization拆成信息可见性与候选空间推理两个问题，用BT与非BT分组证明了calltree的条件价值，然后用bug-type aware reasoning在27个非BT样本上把Top-10从约3.7%提升到59.3%，同时用RC-in-BT负结果划清适用边界。项目管理上从数据增强转向推理机制，下周动作具体。值得优先阅读。",
+    "levelRationale": "按本周研究管理标准，这份周报达到“特别值得读”：硬进展有可量化的性能提升（Top-10 3.7%→59.3%），且包含负结果帮助划定方法边界；认知增量从“信息缺失 vs 模型能力”上升到“覆盖 vs 推理”的分离；CoT's CoT给出三个A级证据、高自动化潜力的沉淀方向；证据质量较高，明确了数据泄露修复和clean pipeline需求；项目管理有阶段判断和纠偏；下周动作具体。虽然方法仍偏heuristic，但其对下一步的拆解已经足够清晰，适合优先读并直接进入method discussion。",
+    "sameWeekPosition": "本周共49份周报，这份属于较值得优先阅读的一类，不应错过。",
     "highlightedSignals": [
-      "硬进展可复核：Baseline 1/27 → Phased CT 5/27 → Bug-Type Final 16/27，Top-10从3.7%到59.3%。",
-      "负结果清晰：RC-in-BT场景下+calltree无提升甚至略降，明确calltree是条件性信息补充。",
-      "CoT's CoT质量高：三条均证据等级A，并能落到benchmark、decision module、candidate pruning等自动化沉淀。",
-      "纠偏合理：从“数据增强”转向“推理机制”，说明不是盲目堆信息。",
-      "价值判断成熟：方向成立且出现可写论文信号，并给出金额价值估算，核心任务金额最高。"
+      "65个kernel crash bugs分层评估：RC在BT/不在BT/动态不可达，baseline对照清晰",
+      "关键结果：Bug-Type Final在27个RC-in-CT样本上Top-10达到59.3%，Top-5从0到40.7%",
+      "负结果：56个RC-in-BT样本上calltree无提升甚至略下降，明确了适用边界",
+      "CoT's CoT三个增量均给出A级证据和自动化沉淀建议",
+      "项目管理从数据增强转向推理机制，下周动作可验证"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "非常好",
-        "evidence": "报告明确判断方向成立且已有可写论文信号，并给出任务1-5金额价值估算，Bug-Type prompt为15万，其他5-6万；同时诚实指出方法仍偏heuristic、需要结构化表达，没有把当前结果夸大为成熟方法。",
-        "nextLift": "下一步可以把“可写论文信号”拆成最小可发表贡献点，并给金额估算附上换算口径，例如按实验验证成本、论文贡献度或可复用资产折算，让价值判断更容易被老师复核。"
+        "read": "本周价值判断清晰：kernel fault localization的主要瓶颈不是模型推理能力，而是信息是否可见；calltree的价值是条件化的，仅在RC不在backtrace时提供增量；真正的性能提升来自bug-type aware reasoning，而不是简单加入更多trace。",
+        "evidence": "RC-in-BT baseline Top-10 85.7%，加入calltree无提升甚至略下降；RC-not-in-BT baseline Top-10约3.7%，加入Phased CT后5/27，加入Bug-Type Final后16/27(59.3%)；任务5负结果明确“当RC已在BT中时，calltree是噪声”。",
+        "nextLift": "可把“何时引入calltree、何时启用bug-type reasoning”固化为决策规则，并增加更大样本或留出验证集，检验59.3%的稳健性，避免在小样本上过拟合。"
       },
       "projectManagement": {
-        "read": "非常好",
-        "evidence": "当前阶段从pipeline搭建转向方法验证，投入约40小时，关键里程碑明确；出现偏差后及时纠偏：从calltree数据增强转向推理机制；下周动作具体到MAX_PHASES 8→15~20、分析6个失败case、构建decision rule。",
-        "nextLift": "建议增加每周决策点：在什么条件下继续投入calltree优化、什么条件下转为纯reasoning模块；同时把负结果纳入论文叙事，避免后续实验只围绕单一指标优化。"
+        "read": "项目管理已从pipeline搭建进入方法验证阶段，投入约40小时，并做出关键纠偏：从“数据增强”转向“推理机制”。",
+        "evidence": "周报明确当前阶段、投入、关键里程碑：Bug-Type方法验证已完成，reasoning结构化待推进；识别出calltree本身提升有限，纠偏为优化prompt/reasoning；下周动作具体到调整MAX_PHASES、分析6个失败case、构建decision rule、固化clean pipeline。",
+        "nextLift": "可以按优先级给下周动作排期，并定义论文级clean pipeline的验收标准；同时把实验记录做成可复用的表格，让“略好于预期”的判断有可追踪的基线。"
       },
       "metacognition": {
-        "read": "非常好",
-        "evidence": "明确写出证伪路径：“只要给calltree就会提升”❌、“更多trace=更好效果”❌；CoT's CoT将fault localization重构为coverage和reasoning两层；三条CoT's CoT都标了证据等级A，显示元认知清晰。",
-        "nextLift": "可以进一步记录“为什么一开始会相信calltree数据增强”的思考过程，把纠偏机制变成可复用的团队复盘模板；同时为下周6个失败case预先写下假设，验证后再对照。"
+        "read": "元认知变化显著：把fault localization拆成coverage与reasoning两个问题；认识到calltree价值是conditional；发现LLM核心困难是候选空间中的selection，而非代码理解。",
+        "evidence": "CoT's CoT 1-3均给出自动化潜力与证据等级A，建议沉淀benchmark、decision module、candidate pruning；并明确证伪路径“只要给calltree就会提升”“更多trace=更好效果”。",
+        "nextLift": "可进一步把“信息可见性 vs 推理选择”写成可检验的研究假设，并用6个失败case反向验证当前bug-type prompt是否遗漏了非显式语义线索或候选排序策略。"
       }
     },
     "growthOpportunities": [
-      "当前calltree存在长度两难：太短丢RC、太长LLM无法处理，可把“行数/phase数”作为受控变量而不是仅靠调MAX_PHASES。",
-      "Bug-Type prompt仍偏heuristic，缺少结构化推理；可以把6个失败case拆成信息表示、候选空间过大、线索被噪声淹没三类，避免只做语义微调。",
-      "尚未建立calltree使用decision rule；建议用RC-in-BT的负结果和RC-in-CT的正结果，写出一个可执行的trigger表。",
-      "CoT's CoT中的coverage/reasoning两层虽然清晰，但尚未沉淀成benchmark或evaluation split；可下周先把27个RC-in-CT bugs变成固定评估集。"
+      "把当前heuristic的bug-type prompt逐步结构化为可复用的reasoning module，并与失败case形成闭环迭代",
+      "补充更大样本或留出验证集，检验59.3%提升的稳定性和泛化性",
+      "将calltree的decision rule与clean pipeline沉淀为可运行脚本和验收指标，便于论文复现"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "你如何定义Bug-Type aware reasoning和普通chain-of-thought的边界？它是否只是增加了领域提示，还是真正改变了候选函数选择策略？",
-        "在6个失败case中，RC在calltree但GPT未找到，你判断主要是信息表示问题、候选空间过大，还是提示没有约束到正确语义？",
-        "如果要把当前结果写成论文，最小可发表的贡献是哪一个：bug-type prompt、calltree conditional decision rule，还是coverage/reasoning两段式框架？",
-        "你的金额价值估算中，Bug-Type prompt值15万，其他任务5-6万，这个比例背后的依据是什么？"
+        "在6个失败case中，RC在calltree里但GPT未找到，初步归因是什么？是函数名不明显、语义歧义还是候选空间过大？",
+        "你打算如何把bug-type prompt从heuristic改造成结构化推理机制？是否已有可证伪的假设？",
+        "你计划如何定义calltree的decision rule？如果calltree行数超过阈值但RC可能在内，是否先尝试其他压缩策略？",
+        "在论文中，你如何设置BT vs non-BT的基准，避免数据泄露并让结果可复现？"
       ],
       "nextWeekWatch": [
-        "是否对6个失败case完成分类并给出每类最小修复动作；",
-        "是否产出calltree使用decision rule的触发条件/不触发条件；",
-        "是否把CoT's CoT中的coverage/reasoning两层沉淀为固定评估集或benchmark；",
-        "是否控制住只调MAX_PHASES的冲动，先做结构化假设再实验。"
+        "是否完成6个失败case的归因，并为每类设计针对性prompt修改",
+        "是否给出MAX_PHASES调整后的RC保留率变化，是否接近22→25的预期",
+        "是否完成decision rule原型或clean pipeline脚本",
+        "是否把CoT's CoT 2/3沉淀为模块或实验记录"
       ]
     },
     "studentFeedback": {
-      "summary": "你的周报已经把“数据增强”问题重构成“信息可见+推理引导”，并用59.3%的结果证明方向，这是本周最有价值的进展。",
+      "summary": "这周你在fault localization上做出了清晰且有价值的推进：calltree的条件作用讲清楚了，bug-type reasoning带来的59.3%提升是本周最大亮点，下一步可以把heuristic prompt逐步结构化为可复用的推理机制。",
       "whatYouDidWell": [
-        "你完成了从calltree方法对比到Bug-Type prompt的系统性验证，Top-10从3.7%提升到59.3%，证据链清晰，结论可信。",
-        "你明确记录了负结果和证伪路径，说明你没有为了好看只报正结果，而是开始管理研究假设。",
-        "你给出了金额价值判断和纠偏方向，从数据增强转向推理机制，说明你在做项目管理而不是只做实验。"
+        "把BT与非BT分开评估，得到干净的结论：calltree只在RC不在BT时提供增量，避免了一刀切。",
+        "发现真正提升来自bug-type aware reasoning，Top-10从3.7%提升到59.3%，并给出Top-5、Top-1的提升。",
+        "用负结果明确calltree的适用边界，体现价值判断，没有盲目追求加trace。"
       ],
       "nextStep": [
-        "下周聚焦6个失败case，把原因拆成信息表示、选择策略、提示结构三类，避免只做prompt微调。",
-        "把calltree适用条件写成一个decision rule，给出何时引入、何时不引入的表格。",
-        "尝试把CoT's CoT中的coverage/reasoning两层写成可复用模块或评估集，降低后续实验的重复成本。"
+        "把6个失败case拆解成2-3类，用可复现规则替换当前heuristic prompt，并记录修改前后效果。",
+        "补充一个更小但更干净的验证：用MAX_PHASES 15-20跑一下RC保留率，并观察是否影响6个失败case。",
+        "开始写decision rule和clean pipeline，至少给出一个可运行脚本和验收指标。"
       ],
-      "suggestedRewrite": "下周周报可以这样写：“在RC-in-CT 27个bug上，我先对比baseline/phased CT/bug-type prompt，得到Top-10 3.7%/18.5%/59.3%；然后对6个失败case按‘RC表示缺失/候选空间过大/线索被噪声淹没’分类，并给出每类的最小修复动作。我的核心增量判断是：下一步不是增加calltree信息，而是建立trigger条件与结构化推理模板。”——把结果、失败分类和下一步动作绑定，避免只写数字和卡点。"
+      "suggestedRewrite": "下周周报可以这样写：目标：验证bug-type reasoning在6个失败case上的提升。方法：对6个case逐一看trace/calltree/backtrace，标记RC是否在候选集、GPT选择的错误函数及其原因；干预：对每类失败加一条结构化规则（不是改单个prompt）；结果：给出修改前后Top-10变化和失败类型计数；结论：说明哪一类失败被解决，哪一类仍是开放问题。"
     },
     "evidenceLinks": [
-      "报告中任务1：RC在BT（56个）Top-10 85.7%，RC不在BT（27个）baseline Top-10约3.7%。",
-      "报告中任务3：Baseline Top-10 1/27，+calltree Top-10 5/27（约18.5%）。",
-      "报告中任务4：Baseline 1/27，Phased CT 5/27，Bug-Type Final 16/27（59.3%），Top-5 0到40.7%，Top-1 0到18.5%。",
-      "报告中任务5：RC-in-BT baseline 85.7%，+calltree无提升甚至略下降。",
-      "报告中CoT's CoT三条均证据等级A，分别指向benchmark、decision module、candidate pruning。"
+      "报告任务4 Bug-Type推理结果",
+      "报告CoT's CoT 1-3",
+      "报告第7节项目管理",
+      "报告任务5 RC-in-BT负结果"
     ]
   }
 }

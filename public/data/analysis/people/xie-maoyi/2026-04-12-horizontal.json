@@ -1,72 +1,84 @@
 {
   "key": "person:xie-maoyi:2026-04-12:horizontal",
-  "generatedAt": "2026-08-05T20:02:15.689Z",
+  "generatedAt": "2026-12-07T04:01:08.543Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "0d627937bf35d58d5fc1725eab9226bb06e0e12b7680c07557b55b3ba01069c5",
-  "contentHash": "0d627937bf35d58d5fc1725eab9226bb06e0e12b7680c07557b55b3ba01069c5",
+  "inputHash": "3d536db33a208c1d66009ab661e4be963eee2d7a5fe86a20cebcaf15355b2e20",
+  "contentHash": "3d536db33a208c1d66009ab661e4be963eee2d7a5fe86a20cebcaf15355b2e20",
   "promptHash": "7ab2efc4d416dbeeb34a0e2d3cc797ac660749509537011b4ea431707a52a0ba",
   "result": {
-    "overallLevel": "很好",
-    "headline": "KCOV pipeline初步打通，发现覆盖非瓶颈，候选空间缩小是核心",
-    "overviewSentence": "成功搭建KCOV trace收集流程并在57个bug上验证，发现trace对LLM故障定位提升有限，识别出搜索空间过大是关键瓶颈。",
-    "shortRead": "本周实质性进展在于KCOV流程跑通及初步LLM实验，但认知增量关键：覆盖不是瓶颈，缩小候选空间是核心。项目管理清晰，下周聚焦稳定性验证和简单过滤。",
-    "levelRationale": "周报呈现明确的硬进展（KCOV收集成功率87%，RC覆盖率42%）、扎实的认知迭代（纠正“trace显著提升FL”的假设，提炼出搜索空间与因果建模问题）、清晰的项目管理与时间纠偏，以及价值金额的合理估算，整体质量较优，按本周标准属于“很好”等级。",
+    "overallLevel": "非常好",
+    "headline": "KCOV覆盖提升但定位未提升，问题收敛到候选空间与因果建模",
+    "overviewSentence": "本周在KCOV覆盖提升但LLM定位未提升的负结果中，明确收敛到候选空间与因果建模，项目管理清晰，值得优先阅读。",
+    "shortRead": "一篇把负结果转成清晰问题收敛的周报：KCOV覆盖率提升但LLM定位未提升，核心转到候选空间与结构化表示。项目管理、价值判断和元认知都写到位，建议优先读并追问下一周的最小验证指标。",
+    "levelRationale": "这份周报具备硬进展的量化数据、明确的CoT增量与CoT's CoT、金额价值判断、项目管理细节和下周最小可验证动作，且能诚实标注老师原本已知道的部分，决策信息密度高，因此评为非常好。",
     "sameWeekPosition": "按本周标准，这份周报属于较值得优先阅读的一类。",
     "highlightedSignals": [
-      "KCOV pipeline在65个bug中成功收集57个calltree，RC覆盖率从~10%提升至42%",
-      "通过对照实验发现calltree并未显著提升LLM定位效果，识别出函数数量>200时效果下降的关键阈值",
-      "CoT's CoT提炼出“缩小候选空间是更关键问题”，并给出benchmark/评估协议的沉淀建议"
+      "硬进展具体：57/65个bug收集到calltree，RC coverage从约10%提升至约42%",
+      "负结果清晰：加入calltree后Top-1无提升，Top-5/10仅轻微提升",
+      "问题收敛明确：trace只提供执行信息，关键在候选空间与因果建模",
+      "价值判断完整：四类任务合计约13万，并注明方法与通用性仍不确定",
+      "项目管理务实：35小时投入、下周40小时、里程碑与纠偏动作明确"
     ],
     "focusDimensions": {
       "valueJudgment": {
-        "read": "方向具有真实需求（kernel开发者、fuzzing系统），但当前方法路径尚不清晰，提升效果有限，需要进一步验证。",
-        "evidence": "收集到57个bug的calltree数据，但LLM实验Top-1无提升，仅Top-5/10轻微提升；价值估算合计13万人民币，反映一定实证基础但未形成稳定工具。",
-        "nextLift": "下一步可以通过小规模依赖图构建（graph-based causal reasoning）来验证是否能在个别case上缩小候选空间，明确方法框架。"
+        "read": "很好",
+        "evidence": "给出了四类任务的金额估算：KCOV pipeline 4万、KCOV+LLM实验6万、方向探索2万、审稿1万，合计约13万；同时判断题目方向还可以但方法不清晰，并识别了谁会买单与通用性边界。",
+        "nextLift": "可继续把“谁会买单”与“通用性边界”做成可验证问题，例如明确第一个可交付工具的最小买家场景，并用一句可证伪的方式写出来。"
       },
       "projectManagement": {
-        "read": "项目阶段划分明确（KCOV小规模实验、KernelLocator想法阶段），时间投入与纠偏动作合理。",
-        "evidence": "本周投入35小时，下周计划40小时；识别到效果提升低于预期源于认知问题，纠偏为减少工程扩展、多做小规模验证。",
-        "nextLift": "下周应聚焦KCOV稳定性验证（KCOV_REMOTE）和简单过滤实验，避免过早规模化，并在1-2周内稳定trace pipeline后推进初步graph构建。"
+        "read": "非常好",
+        "evidence": "项目阶段、35小时投入、下周40小时、1-2周稳定KCOV和2-3周初步graph的里程碑、依赖关系、Token成本$20-30、进度符合预期但效果提升低于预期，以及纠偏动作都写得很清楚。",
+        "nextLift": "下周可把“减少工程扩展、多做小规模验证”变成明确的实验停止/继续标准，并记录决策日志，让科研管理可追踪。"
       },
       "metacognition": {
-        "read": "学生意识到在复杂系统中，单纯增加信息（如trace）不一定能提高决策能力，应控制信息结构。",
-        "evidence": "通过实验发现trace只提供执行信息，未提供“错误原因”，且LLM在calltree过大时失效，由此反思出认知控制的需求。",
-        "nextLift": "可将该元认知转化为具体的agent policy或cognitive control模块设计，后续实验中有意识地测试信息结构化的影响。"
+        "read": "很好",
+        "evidence": "新理解是“在复杂系统中，增加信息不一定提高决策能力”，并注明老师原本已知道，当前自动化体系偏向多给信息而非控制信息结构，可转化为cognitive control模块和agent policy。",
+        "nextLift": "下一步可把这条元认知写成一条agent policy候选：当新增信息未提升Top-5时，优先改变信息结构而非继续加信息。"
       }
     },
     "growthOpportunities": [
-      "将问题从“trace不够好”进一步收敛到“如何结构化trace信息”，并尝试在图结构上做小规模验证，以验证因果建模假设。",
-      "对CoT's CoT提出的候选空间问题，可主动设计实验来量化搜索空间大小与LLM性能的关系，形成可复用的benchmark。"
+      "可将calltree大小与稳定性指标固定为下周扩规模的门槛，把“不稳定”转成可观测的数值",
+      "可把LLM在>200个function时下降的观察转成一个小实验，验证过滤后是否稳定提升Top-5",
+      "可把审稿中发现的benchmark与evaluation问题，反哺到KernelLocator的评估协议里，形成可复用checklist"
     ],
     "teacherAction": {
       "readOriginal": true,
       "meetingQuestions": [
-        "你目前认为缩小候选空间最有可能的方法是什么？",
-        "在下次meeting前，能否尝试对1-2个bug构建简单依赖图，看看是否能减少候选？",
-        "关于KCOV多线程丢失问题，你计划如何调试？"
+        "你说候选空间过大，能不能用一个最小例子说明：候选从多少个降到多少个，才算方法有效？",
+        "KCOV_REMOTE解决kernel thread后，你希望RC coverage达到多少？稳定性验证会用哪些指标？",
+        "把trace结构化成graph后，你打算让LLM在graph上做检索、排序还是因果推断？",
+        "你给出的金额估值4万/6万，能不能对应到可替代的现有工具或节省的人力成本，方便判断是否继续投入？",
+        "审稿checklist能否固化成可复用资产，而不是仅本周个人总结？"
       ],
       "nextWeekWatch": [
-        "是否成功用KCOV_REMOTE捕获kernel thread，RC覆盖率是否提升",
-        "简单过滤（frequency/子系统）后，LLM Top-5是否有稳定提升",
-        "依赖图构建是否有初步效果，候选数量是否减少"
+        "KCOV_REMOTE是否提升kernel thread中的RC coverage",
+        "calltree规模分布是否稳定，是否出现可避免的early stop",
+        "小规模dependency graph是否在个案上减少候选数量",
+        "是否有可用于LLM的稳定结构化输入产出",
+        "是否产出审稿checklist或evaluation protocol初稿"
       ]
     },
     "studentFeedback": {
-      "summary": "本周你在KCOV pipeline搭建和初步实验上取得了扎实进展，并且对故障定位的核心瓶颈有了更清晰的认识。",
+      "summary": "本周你把一个关键负结果讲得很清楚：KCOV提升了执行覆盖率，但尚未直接改善LLM定位，问题主要集中在候选空间过大和缺乏因果建模；下一步集中验证结构化信息能否缩小候选。",
       "whatYouDidWell": [
-        "从ftrace顺利过渡到KCOV，并在65个bug上完成批量测试，执行力强。",
-        "实验分析细致，准确识别出LLM在函数数量多时受限和trace的局限性。",
-        "项目管理和时间规划清晰，能主动纠偏，体现了良好的自我管理能力。"
+        "用具体数字和失败模式说明KCOV pipeline的进展与限制，不是只报工作量",
+        "明确写出被证伪的路径和CoT's CoT，并标注老师是否已知道，元认知诚实",
+        "把金额价值、项目管理、下周最小可验证动作做成可讨论的决策材料"
       ],
       "nextStep": [
-        "聚焦最小可行验证：先稳定KCOV收集（解决kernel thread丢失），再尝试简单过滤看是否提升Top-5。",
-        "将CoT's CoT‘缩小候选空间’转化为具体实验假设，比如构建一个小型依赖图，看能否排除不相关函数。",
-        "审稿后尝试总结的评估checklist可以分享到团队，沉淀为认知资产。"
+        "下周给KCOV_REMOTE和稳定性验证设定一个可判断成功/失败的数值标准，避免继续扩规模",
+        "把“calltree过滤能否稳定提升Top-5”做成一个小而干净的实验，记录过滤前后的候选数量与Top-5变化",
+        "尝试把trace结构化为小型dependency graph，并用1-2个case说明它是否减少了候选数量"
       ],
-      "suggestedRewrite": "下周周报可以这样写：'任务1：KCOV稳定性优化——通过KCOV_REMOTE捕获kernel thread，在3个先前失败的bug上验证覆盖率是否提升，并记录失败模式。任务2：calltree过滤实验——对24个RC在calltree中的bug，按函数调用频率过滤后重新测试LLM Top-5，预期提升X%。任务3：依赖图原型——选取1个bug构建5节点依赖图，手动分析是否能排除不相关候选。'"
+      "suggestedRewrite": "下周周报可以写成：在10个固定bug上，比较KCOV_REMOTE开启前后RC coverage与calltree节点数，并记录过滤后的候选数量和Top-5变化；如果Top-5未稳定提升，则暂停扩规模，转向graph结构验证。"
     },
-    "evidenceLinks": []
+    "evidenceLinks": [
+      "原始周报第1节：KCOV pipeline 57/65、RC in calltree 24/57约42%",
+      "原始周报第2-3节：CoT增量与CoT's CoT，候选空间过大、trace结构化表示",
+      "原始周报第7节：金额价值，4万+6万+2万+1万合计约13万",
+      "原始周报第9节：项目管理，35小时投入、里程碑、token成本、纠偏动作"
+    ]
   }
 }
