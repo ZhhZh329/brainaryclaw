@@ -1,378 +1,90 @@
 {
   "key": "week:2026-06-07:horizontal",
-  "generatedAt": "2026-11-12T23:04:03.822Z",
+  "generatedAt": "2026-12-08T00:01:11.821Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "40caad8ec9d78076c457564ee17a57e545f9f1815356c9dc6402ae1c06ce55ae",
-  "contentHash": "40caad8ec9d78076c457564ee17a57e545f9f1815356c9dc6402ae1c06ce55ae",
+  "inputHash": "b9556d13f9869ea046f64389b345b4f13b4a053b1f2d229b0ab6a28352bca6fa",
+  "contentHash": "b9556d13f9869ea046f64389b345b4f13b4a053b1f2d229b0ab6a28352bca6fa",
   "promptHash": "d5dbdfc5549acc1104e527368173d8297b203b85695a994e292ae089aedc6b71",
   "result": {
-    "submissionStatus": {
-      "submitted": 39,
-      "missing": 24,
-      "late": [
-        "Zhou Zhenhong 提交于 2026-06-12，晚于截止 2026-06-08"
-      ],
-      "summary": "39/63 已提交，24 人缺失；1 人迟交。整体提交完成率约 62%，仍有大量未提交需跟进。"
-    },
-    "overallRead": "本周硬进展集中在主实验结果、量化决策修复、经济学元认知验证与安全路由失效发现。郭曜齐 BRT 主实验对标 SOTA 正向显著；冯业博 quant 软决策优化+回放 harness；梁瑞超边际原理 A/B 与 SPIN 形式化验证；黄汛发现 Universal 安全护栏路由率暴跌至 12%。但多数报告仍处于设计/接口阶段，缺乏量化验证；token 成本被系统性低估（郭曜齐 1500 SGD vs 预估 600-800，乔伟 50M tokens）。需老师介入的决策点高度集中在实盘/投稿/API/架构确认。",
+    "submissionStatus": "本周应提交63人，实际提交39人，缺勤24人。其中周振宏提交时间晚于截止时间（2026-06-12），属于迟到提交。",
+    "overallRead": "本周研究信号密度高，量化主线、论文冲刺、安全攻防、具身感知等多线并进。硬进展集中在少数几个人（如郭耀琦、冯业博、梁瑞超、黄鑫鹏等），多数人停留在设计或原型阶段，证据等级普遍为B/C。认知增量层面出现多条可复用的方法学原则（headroom归一化、软决策replay、客观信号校验等），但不少项目仍存在聚焦不足、成本失控、关键架构待老师拍板等风险。整体看，本周更像“方法学突破与工程推进并存”的一周，老师应优先关注已产生硬数据的项目和需要决策的卡点。",
     "ranking": [
       {
-        "rank": 1,
-        "name": "Guo Yaoqi",
-        "hardProgress": "BRT 端到端 pipeline 主实验跑通：SWE-bench Pro +10%、Verified +1-2%（对标 SOTA agent）；working memory schema 经大规模验证。",
-        "keySignal": "提出 benchmark 增益必须 headroom 归一化：天花板数据集小增益含金量可能高于大增益；motivation 应写成可证伪预测，主实验为后验验证；成本是乘性而非加性。",
-        "evidenceLevel": "L2（有主实验数据，缺多数据集复用和 ablation）",
-        "teacherDecision": "MEET：确认 Pro +10% 是否够投 ICSE，批准 headroom 叙事与 ablation 范围，重估下周预算。"
+        "name": "郭耀琦",
+        "summary": "SWE-bench Pro +10%、Verified +1-2% 的主实验显著 beat SOTA，是本周最硬的结果。同时暴露token成本乘性超支（1500+ SGD）并提出headroom归一化评测原则，ICSE冲刺路线清晰，但ablation未拆、成本策略需老师介入。"
       },
       {
-        "rank": 2,
-        "name": "Feng Yebo",
-        "hardProgress": "quant-agent 完成 P1-P5 软决策优化、PM CoT 升级、decision-replay harness、LLM audit ledger 集成；MIR 大修 6/7 提交；network-traffic-perceptron 审计收口。",
-        "keySignal": "反思应定位到 CoT 步骤级因果归因+最小干预；软决策层不可回测，必须用 replay harness 验证；代码复用真正成本是持续同步，需 parity 机制化。",
-        "evidenceLevel": "B（多模块有测试支撑，软决策效果未实盘验证）",
-        "teacherDecision": "CONFIRM：上实盘 paper 前确认；定 parity 方案（submodule/import）；决定网络流量线是否推论文。"
+        "name": "冯业博",
+        "summary": "Quant双线完成软决策层P1-P5升级和decision-replay harness，Brainary版集成audit ledger，MIR定稿提交。认知增量深刻：软决策不可回测需replay验证，parity维护成本应机制化。项目管理细致，下周需老师确认实盘和parity方案。"
       },
       {
-        "rank": 3,
-        "name": "Liang Ruichao",
-        "hardProgress": "经济学元认知边际原理落地并 GAIA A/B：成本 -20.3%、轮次 -27%，得分 +25%；LLM-based SWM + SPIN 端到端验证通过。",
-        "keySignal": "元认知算法可沉淀为可填充模版（Rule+Primitive+FailureMode）；二阶决策必须并入非自报客观信号（gold-independent signal）。",
-        "evidenceLevel": "A（边际原理与 SPIN 有实验数据）/B（其余原理仅设计）",
-        "teacherDecision": "KEEP：待机会成本路由 A/B 后判断是否主线论文切口。"
+        "name": "梁瑞超",
+        "summary": "经济学元认知落地：边际原理控制器在GAIA同模型A/B中节省20%成本、27%轮次且不掉分。SPIN形式化验证作为gold-independent信号，与自报信号校准原则结合，形成二阶决策必须并入客观信号的元认知铁律。证据等级A，可复用性强。"
       },
       {
-        "rank": 4,
-        "name": "Zhang Haonan",
-        "hardProgress": "工具调用路由原型：BFCL Simple entity+slot 联合提示达 95% 工具准确率；BFCL Multiple 坍塌至 5%。",
-        "keySignal": "在大模型和工具之间加意图树并不会自动带来可信性：不可信点从生成工具调用挪到生成意图树，收益只在符号匹配阶段；局部修复会破坏下游阶段（entity-only 掉至 35%）。",
-        "evidenceLevel": "A（局部耦合有直接实验）；B（可信性增益未量化）",
-        "teacherDecision": "MEET：讨论可信性论证取舍；确认能否提供 Claude/OpenAI API 及组内工具调用 benchmark。"
+        "name": "黄鑫鹏",
+        "summary": "SafeClaw路由坍塌实证：google-workspace场景路由率暴跌至12%，发现模型高置信度导致工具调用流程违建。动态红队v2用Thompson Sampling跨维度攻击，DeepSeek越狱率100%。证据等级A，对Agent安全架构有直接警示。"
       },
       {
-        "rank": 5,
-        "name": "Huang Xun",
-        "hardProgress": "SafeClaw 三场景评测：code-execution 路由率 100%，google-workspace 路由率 12%，LLM Router 准确率下降；动态红队 v2 对 DeepSeek 实现 100% objective 越狱。",
-        "keySignal": "高智能 Agent 面对大一统安全规则会因过度自信产生流程违建，Universal 安全护栏路由率可暴跌至 12%；红队需跨维度 Thompson Sampling 动态组合。",
-        "evidenceLevel": "A（路由率有直接对比数据）；B（空响应语义未剥离）",
-        "teacherDecision": "UNBLOCK：批准 Anthropic API，否则 SafeClaw 基线无法闭合。"
+        "name": "张浩楠",
+        "summary": "工具调用路由语法v0在BFCL Simple上95%但Multiple上坍塌至5%。CoT's CoT直击要害：意图树仍由LLM生成，可信性论证未成立；局部修复导致全局退化的耦合问题被数据证实（entity-only 35%）。需要老师讨论方向取舍。"
       },
       {
-        "rank": 6,
-        "name": "Li Chunhan",
-        "hardProgress": "LMEE-Bench 小模型流水线 v0 跑通 53.79%；诊断 Counting/Location 主因是 grounding 而非规则；发现 adapter 用卫星域 DINO，切到 DINOv2-large。",
-        "keySignal": "先判断是算法错还是特征弱，比直接改规则更重要；grounding 需按题型路由（OWLv2 提升 Counting 但伤害 Location/Relationship）。",
-        "evidenceLevel": "A（有详细实验与诊断数据）",
-        "teacherDecision": "KEEP：下周 DINOv2-large 单变量训练结果出来后再评估。"
+        "name": "李淳涵",
+        "summary": "LMEE-Bench感知流水线跑通53.79%，诊断出Counting/Location瓶颈在grounding而非规则，换OWLv2后Counting+25.9pt但Relationship下降，证明需按题型路由。发现adapter DINO域不匹配问题。实际进展扎实，下一步单变量实验明确。"
       },
       {
-        "rank": 7,
-        "name": "Wan Wenyuan",
-        "hardProgress": "Region PAI internal attention 原型：bbox 映射到 image token 并在 SDPA 层 patch 增强注意力；geometry evidence 接口完成；LMEE-Bench 有正向现象但未给完整数值。",
-        "keySignal": "internal attention 可工程化为推理时 token reweighting，避免改图像或堆 context；3D imagination 先轻量化成 geometry evidence，不做完整重建。",
-        "evidenceLevel": "B（代码原型完成，缺正式结果表）",
-        "teacherDecision": "REFINE：确认 Region PAI 是否作为 internal attention 主线，3D 先以 geometry evidence 轻量推进。"
+        "name": "孙曼琪",
+        "summary": "31个HarmonyOS样本通过真实C2服务器验证，定位并修复JSMiner、Monokle两处残留。CoT's CoT强调服务器实测优于代码审查，证据等级A-。虽然个人估值仅1500元，但为自动化合成提供了关键验证环节，对后续agent重构有基础价值。"
       },
       {
-        "rank": 8,
-        "name": "Sun Xiao",
-        "hardProgress": "WBD cutpoint bank A/B/C 三个任务节点可用；communication 作为 episodic memory intervention 的范式形成；三层指标设计但 merge analyzer 未完成。",
-        "keySignal": "communication 任务收益可通过 cutpoint bank 拆开测量：固定前置状态只改变 treatment，看 next action/mechanism/slot 变化。",
-        "evidenceLevel": "B+（有局部分布数据，缺任务级聚合）",
-        "teacherDecision": "KEEP：下周实现 merge analyzer，不扩 cutpoint。"
+        "name": "黄奕潭",
+        "summary": "授权漏洞检测系统设计收敛，WebGoat上跑通两条真实动态确认，提出动态验证需先准备关系世界、输出诚实区分确认/未确认/未执行等原则。证据等级B，下一步闭环骨架明确，是安全检测领域较扎实的认知进展。"
       },
       {
-        "rank": 9,
-        "name": "Lyu Mengyao",
-        "hardProgress": "Taxonomy/KG 多标签 schema、MMKG SOTA 诊断、Comm RQ 重构、HepaChat retrieval 参数修正四条线推进，均给出下一步最小动作。",
-        "keySignal": "好的 taxonomy 应保留多重角色（功能关联图）；MMKG 很多方法多模态在 feature extraction 后消失；RAG retrieval 应找能承担推理责任的文本，而非仅相似文本。",
-        "evidenceLevel": "B（多为设计/技术分析，缺系统定量验证）",
-        "teacherDecision": "KEEP：注意三线并行，下周用小样本验证 schema/extraction 收口。"
+        "name": "眭浩",
+        "summary": "Skill IP防御从静态编码转向动态时序特征注入，完成第二代算法重构。CoT's CoT定位语义稀释为最大天敌，证据等级B。与贾小俊协作进行对抗评估，下周全量实验是关键验证。"
       },
       {
-        "rank": 10,
-        "name": "Qian Jiayu",
-        "hardProgress": "TumorSU-VQA/MERIT 主结果整理：MERIT 70.4 MCQ；完成 claim-driven 图表设计与消融压缩。",
-        "keySignal": "论文后期不是补内容而是压缩 claim entropy；数据驱动论文把可支持 claim 写窄；图表设计是论证资源分配，不是排版。",
-        "evidenceLevel": "A（来自多轮正文推进，但数值为 clean validation）",
-        "teacherDecision": "KEEP：冻结主表和核心图，准备投稿。"
-      },
-      {
-        "rank": 11,
-        "name": "Sun Manqi",
-        "hardProgress": "31 个 HarmonyOS 样本服务器真实流量核验：25 个一次通过，JSMiner/Monokle 两处残留收尾；50000 良性样本分类流程跑通。",
-        "keySignal": "判断迁移样本好不好最可靠是服务器实测+设备日志对账，不能只看代码；行为必须放回原家族发生层。",
-        "evidenceLevel": "A-（27 样本服务器日志+HiLog 对照）",
-        "teacherDecision": "KEEP：提交华为后开始 synthesis agent 重构。"
-      },
-      {
-        "rank": 12,
-        "name": "Zhang Xiaoyu",
-        "hardProgress": "Intent Graph 框架对齐；MAS debugging 数据集构建完成；scam 策略库与 communication failure 仿真推进；游戏 benchmark 筛选标准明确。",
-        "keySignal": "intention extraction 不只是安全检测子模块，应成为统一白盒语义基座（Intent Graph）；MAS debugging 真问题是数据集复现性差。",
-        "evidenceLevel": "B（系统设计与数据集动作，无实验验证）",
-        "teacherDecision": "KEEP：但需控制 ICSE 投稿对系统线挤压，各线设最小动作。"
-      },
-      {
-        "rank": 13,
-        "name": "Sui Hao",
-        "hardProgress": "Agent Skill IP 确权算法重构：从静态代码水印转向动态时序特征注入，完成第二代核心代码；定位语义稀释机理。",
-        "keySignal": "静态水印在多轮工具链中被语义稀释；确权信号必须在动态推理流中自适应增强。",
-        "evidenceLevel": "B（有失效模式分析与新架构，缺极限压力测试）",
-        "teacherDecision": "KEEP：下周全量实验验证高触发率与隐蔽性。"
-      },
-      {
-        "rank": 14,
-        "name": "Ge Mengmeng",
-        "hardProgress": "APT 重建 Perception 接口定义完成；威胁情报源清单与查询模板；IOC 置信度四维标注接口设计。",
-        "keySignal": "情报置信度是随时间衰减的动态量，不同 IOC 类型衰减函数不同；接口定义是假设审计工具。",
-        "evidenceLevel": "B（设计完成，缺原型）",
-        "teacherDecision": "KEEP：下周接通 OTX API，输出第一个置信度标注原型。"
-      },
-      {
-        "rank": 15,
-        "name": "Hou Xinmeng",
-        "hardProgress": "零结果可入叙事评估协议：6 门+失败判据；claim-evidence 对齐 evaluator 雏形。",
-        "keySignal": "零结果能否入叙事不是写作技艺而是门控评估流程；它是元认知校准的高信号探针。",
-        "evidenceLevel": "B（框架/案例支撑，未系统验证）",
-        "teacherDecision": "KEEP：下周用 ≥5 真实案例校验后再升级 module。"
-      },
-      {
-        "rank": 16,
-        "name": "Xu Yijia",
-        "hardProgress": "secure baseline 收成 dependency/repair/artifact 三条链；evaluator 分层（core+secure appendix）；control layer gate 化（review/trust/approval）。",
-        "keySignal": "secure baseline 第一步不是大而全安全，而是先测最直接影响实验可信性的链；控制层第一版是裁决结构而非自我描述。",
-        "evidenceLevel": "B（设计收缩，尚未跑测试）",
-        "teacherDecision": "REFINE：下周必须落一条链的最小测试点，写出 gate 表。"
-      },
-      {
-        "rank": 17,
-        "name": "Wu Zhangfa",
-        "hardProgress": "FlowSCAN 消融体系设计：clean/defense 双版本，异常比例/标签数量/模块/攻击协议四类消融，CEAM/S²EM 方法论修缮。",
-        "keySignal": "消融实验不是补表，而是把方法贡献拆成可验证命题；clean 与 robust 要分开证明；方法论修缮与实验设计互相约束。",
-        "evidenceLevel": "B（设计与方法论工作，无新实验结果）",
-        "teacherDecision": "KEEP：下周固定主结果表和最小模块消融表。"
-      },
-      {
-        "rank": 18,
-        "name": "Guo Wenbo",
-        "hardProgress": "Skill2Agent POA 架构设计，区分 working memory schema/operators/CoT 三件套，明确逆向路径。",
-        "keySignal": "给 Skill 生成 working memory schema 是 LTM 结构化问题的实例；能力可执行性取决于记忆结构，而非接口。",
-        "evidenceLevel": "C（方向判断，POA 实例未跑出）",
-        "teacherDecision": "MEET：确认 POA 架构组合（A/B/C），后落地跑通一个 POA。"
-      },
-      {
-        "rank": 19,
-        "name": "Liao Jie",
-        "hardProgress": "EFSM scanner 小规模效果提升；意图复原攻击实验推进。",
-        "keySignal": "Skill 安全检测对象应是带变量、条件和动作副作用的行为转移，而非文本；EFSM 比普通 FSM 更合适。",
-        "evidenceLevel": "B（小规模现象，缺批量验证）",
-        "teacherDecision": "KEEP：下周固定 EFSM schema 跑 20-30 个 skill 小 benchmark。"
-      },
-      {
-        "rank": 20,
-        "name": "Jie Wanqing",
-        "hardProgress": "代码检索方向：调整训练思路，从调 Agent 转向前端跨模态模型监督训练。",
-        "keySignal": "不能过早依赖后端 Agent 修正前端模型问题；需先补齐监督训练使相似度本身可靠。",
-        "evidenceLevel": "B（实验观察，新训练未完成）",
-        "teacherDecision": "KEEP：等 Phase 3 新训练结果。"
-      },
-      {
-        "rank": 21,
-        "name": "Qiao Wei",
-        "hardProgress": "APT 检测 pipeline 模块化重构进行中；知己知彼双 Agent 逻辑多轮实验未定架构；与 Chen Zhi 对齐。",
-        "keySignal": "pipeline 模块化程度直接约束研究可实验性与归因清晰性。",
-        "evidenceLevel": "C（重构未完成，未验证）",
-        "teacherDecision": "MEET：下周必须开会定 agent 架构，否则关键路径延期。"
-      },
-      {
-        "rank": 22,
-        "name": "Sun Weisong",
-        "hardProgress": "海通 SAP 问卷生成/需求提取/SAP 知识库三 Agent 原型跑通春风动力案例。",
-        "keySignal": "问卷生成不是单纯写问题，而是多源信息对齐；顾问个人历史案例库可能是关键资产。",
-        "evidenceLevel": "B（单案例，缺系统验证）",
-        "teacherDecision": "KEEP：先和海通确认输入优先级与附件类型。"
-      },
-      {
-        "rank": 23,
-        "name": "Yang Yanjing",
-        "hardProgress": "AKB 与树结构融合，完成开源选型流程验证；库级推荐与人工一致，召回率 100%。",
-        "keySignal": "知识组织结构重要性不亚于知识本身；API 开源选型是分层决策（Library Selection → API Planning），不是检索。",
-        "evidenceLevel": "A（多真实案例，但缺正式 benchmark）",
-        "teacherDecision": "KEEP：继续与刘小夏对接，推进实验与集成。"
-      },
-      {
-        "rank": 24,
-        "name": "Zhang Jiayi",
-        "hardProgress": "测试生成 Agent PoC 地基：可运行骨架 + 两层记忆 schema + 6 主题调研 + 里程碑。",
-        "keySignal": "探索型 agent 工程地基是结构化可 checkpoint working memory + 共享可追溯信息映射。",
-        "evidenceLevel": "B（schema 定稿+合成案例，真实系统未接）",
-        "teacherDecision": "KEEP：下阶段接入真实数据/环境，设 go/no-go 门。"
-      },
-      {
-        "rank": 25,
-        "name": "Xie Maoyi",
-        "hardProgress": "内核 invariant mining：4 个 formal predicate，helper-pair catalogue 扩展到 12，SmPL query 原型。",
-        "keySignal": "taxonomy 价值不在分类，而在能否生成 query；candidate generation 是 precision 问题。",
-        "evidenceLevel": "B（原型命中，大量 FP）",
-        "teacherDecision": "KEEP：下周引入 LLM 二次过滤评估 precision。"
-      },
-      {
-        "rank": 26,
-        "name": "Zhang Banghai",
-        "hardProgress": "FoundationStereo 接入，规则 IK baseline，8000+ pose 数据库；小脑训练失败定位中。",
-        "keySignal": "学习型小脑训练前必须先建立规则 baseline、pose 数据库和执行误差 benchmark。",
-        "evidenceLevel": "B（工程链路，缺统计对比）",
-        "teacherDecision": "KEEP：下周基于 pose 数据库批量测试规则 IK，定位训练失败主因。"
-      },
-      {
-        "rank": 27,
-        "name": "Sun Kairan",
-        "hardProgress": "Claude/DeepSeek agent 行为差异：DeepSeek 执行强但易 assume；用户手动切换模式观察；memory 补偿 session/caching 缺失。",
-        "keySignal": "模型关键差异不只是推理强弱，而是信息不完整时默认动作：先确认还是先假设。",
-        "evidenceLevel": "B（观察与真实使用，未成稳定规则）",
-        "teacherDecision": "KEEP：继续观察并形成任务分阶段使用规则。"
-      },
-      {
-        "rank": 28,
-        "name": "Kong Ziqiao",
-        "hardProgress": "Brainary 两层 SDK 与示例交付；工作重心切至 SP27 DDL。",
-        "keySignal": "系统从内部能力走向外部可用需分层 SDK；deadline 阶段关键是优先级收束而非扩线。",
-        "evidenceLevel": "B（交付完成，缺使用反馈）",
-        "teacherDecision": "KEEP：跟进反馈，继续 SP27 DDL。"
-      },
-      {
-        "rank": 29,
-        "name": "Huang Yitan",
-        "hardProgress": "授权漏洞检测系统设计收敛；WebGoat 接入并跑通 IDOR 两条真实动态确认。",
-        "keySignal": "动态验证关键难点是准备访问关系世界；系统需诚实区分确认/未确认/未执行。",
-        "evidenceLevel": "B（WebGoat 支撑，闭环骨架未实现）",
-        "teacherDecision": "KEEP：下周实现闭环验证骨架。"
-      },
-      {
-        "rank": 30,
-        "name": "Liao Zeqin",
-        "hardProgress": "具身智能目标推理以对象为中心 KG 设计；memory-based 漏洞检测论文重构；跨 Skill 攻击实例构造。",
-        "keySignal": "很多 Agent 失败因长链路中丢失‘自己正在操作的是谁’，身份一致性可能比规划更基础。",
-        "evidenceLevel": "B（多线设计，缺实验）",
-        "teacherDecision": "KEEP：但需聚焦身份一致性主线，防止多线分散。"
-      },
-      {
-        "rank": 31,
-        "name": "Wu Jiahui",
-        "hardProgress": "数据项目管理框架设计，建立 Data Foundation 至 Product 结构，映射 Brainary 能力。",
-        "keySignal": "项目管理本质是 workflow/知识流管理，项目可建模为动态 Knowledge Graph。",
-        "evidenceLevel": "C（框架设计，无落地）",
-        "teacherDecision": "REFINE：下周建数据项目依赖图和 Project State Schema。"
-      },
-      {
-        "rank": 32,
-        "name": "Wu Junhao",
-        "hardProgress": "21 节点全稳态-内感受系统分区、MidAuto Marr 三层 case study、协同度公式、50 数据集 catalog。",
-        "keySignal": "brain-to-AI 迁移算法应写在 motif 层而非单节点；AI 接口强度必须是多模态 stack；需显式标注 system boundary。",
-        "evidenceLevel": "B（case study 完成，缺显著性检验）",
-        "teacherDecision": "KEEP：下周 spin-test 显著性 + Hansen 2024 对齐。"
-      },
-      {
-        "rank": 33,
-        "name": "Zhou Zhenhong",
-        "hardProgress": "Auto-research 数据合成 working memory 多种 workflow 实验进行中；周报管理横向/纵向分析上线。",
-        "keySignal": "auto-research 核心不是直接生成结果，而是先构造可靠 working memory；周报可成个人研究轨迹 memory。",
-        "evidenceLevel": "B（有工程上线，实验未完成）",
-        "teacherDecision": "KEEP：下周一收敛 working memory 结构。"
-      },
-      {
-        "rank": 34,
-        "name": "Hu Lianyu",
-        "hardProgress": "Perception 接口标准化、文件记忆、下游联调完成；启动 3D 特征空间重建。",
-        "keySignal": "多模块协同关键是统一表征范式；特征空间 3D 重建可补充单视角信息。",
-        "evidenceLevel": "A（接口联调实测）/B（3D 未验证）",
-        "teacherDecision": "KEEP：下周全量接口测试，3D 小数据集验证。"
-      },
-      {
-        "rank": 35,
-        "name": "Huang Xinpeng",
-        "hardProgress": "EvoRepair 论文正文撰写与图表绘制推进。",
-        "keySignal": "论文表达需将问题动机、方法设计和实验结果串成完整论证链。",
-        "evidenceLevel": "C（写作推进，无新实验）",
-        "teacherDecision": "KEEP：继续完善，注意篇幅平衡。"
-      },
-      {
-        "rank": 36,
-        "name": "Hu Zhichao",
-        "hardProgress": "白利用 concept 阐述为可结构化建模的攻击策略知识。",
-        "keySignal": "白利用不是使用正常工具，而是可抽取为 Procedure Knowledge 的攻击知识。",
-        "evidenceLevel": "C（概念，缺实验）",
-        "teacherDecision": "REFINE：需转化为可验证的技术路线。"
-      },
-      {
-        "rank": 37,
-        "name": "Ke Changbo",
-        "hardProgress": "无人机协议测试流程依赖树→DSL→XML 已实现。",
-        "keySignal": "无人机协议+文档可形式化建模。",
-        "evidenceLevel": "C（仅流程描述）",
-        "teacherDecision": "KEEP：补充实验数据。"
-      },
-      {
-        "rank": 38,
-        "name": "Zhang Yiran",
-        "hardProgress": "OS/compiler 场景 code→IR→code 流程尝试。",
-        "keySignal": "代码生成瓶颈在代码理解阶段的 complexity，而非生成阶段。",
-        "evidenceLevel": "C（观察，无数据）",
-        "teacherDecision": "REFINE：下周测试 code-req-code，结合 Codex。"
-      },
-      {
-        "rank": 39,
-        "name": "Jia Xiaojun",
-        "hardProgress": "具身智能安全方向调研与技术路线初稿。",
-        "keySignal": "具身安全最值得做的是危险动作发现-修复-防护闭环，而非单点 benchmark。",
-        "evidenceLevel": "C（调研，无 MVP）",
-        "teacherDecision": "KEEP：下周跑通 OpenVLA baseline，构造 20-50 测试场景。"
+        "name": "万文渊",
+        "summary": "Region PAI internal attention原型实现：bbox映射到image token并在推理时增强attention，跳过adapter训练。已在LMEE-Bench看到正向现象但未补全数值表，geometry evidence接口完成。提出evidence gate作为感知到推理的认知控制层，方向值得关注。"
       }
     ],
     "topSignals": [
-      "主实验 beat SOTA 与 headroom 归一化：郭曜齐 BRT 在 SWE-bench Pro +10% / Verified +1-2%，提出 benchmark 增益应除以剩余空间，避免近天花板数据集贡献被低估。",
-      "软决策层验证与 CoT 步骤级归因：冯业博 quant-agent P1-P5 + decision-replay harness 说明 prompt/CoT 改动不可用单测验证，必须历史重放+上线观测；反思应定位到最小致错步骤。",
-      "经济学元认知模板与客观信号铁律：梁瑞超边际原理 A/B 节省 20% 成本，SPIN 验证说明任何二阶决策不能由自报或不完整 gold 独裁，必须并入独立客观信号。",
-      "Universal 安全护栏失效：黄汛发现 SafeClaw 在宽泛场景路由率暴跌至 12%，高能力 LLM 对大一统规则产生流程违建；红队需跨维度动态组合。",
-      "评测基础设施污染：李淳涵 grounding 诊断、吕梦瑶 RAG reference-list artifact、张浩楠意图树不可信源移，共同指向评测/检索需显式证据质量维度。"
+      "benchmark增益必须做headroom归一化：天花板数据集上的小绝对增益含金量可能高于有空间数据集上的大增益，裸增益不可比，必须除以剩余可改进空间。",
+      "软决策层（prompt/CoT）改动天然不可回测，需要decision-replay harness作为验证基底，用历史真实决策喂回新prompt看diff，而不是凭感觉改。",
+      "任何二阶判断（该不该停、对不对）都不能由agent自报信号或可能不完整的gold独裁，必须并入一个独立的客观信号（如形式化验证、真实流量），且元认知自身要计算边际成本。",
+      "统一的安全护栏（Universal skill）会因模型过度自信导致路由坍塌（12%触发率），必须回归细粒度领域强路由；模型内部置信度与外部工具依从性存在逆相关。",
+      "在大模型和工具之间加中间层（如意图树）并不能自动消除不可信性，不可信点只是从生成工具调用平移到了生成中间层；真正的可信收益只来自后续符号匹配阶段。",
+      "真实服务器端流量验证比静态代码审查更能暴露样本行为闭环问题，“看着像实现了”往往经不起真实流量对账。",
+      "多模态感知中单点grounding后端无法覆盖所有题型，应做per-category routing；先判断瓶颈在grounding还是后处理规则，比盲目调参更高效。"
     ],
     "commonRisks": [
-      "大量报告仍停留在设计/接口/调研阶段，缺少正式实验与量化结果；证据等级多为 B/C，部分 A 级自评缺少对照或显著性检验。",
-      "Token 成本系统性低估：郭曜齐实际 1500 SGD 超预估一倍，乔伟 50M tokens；多阶段 pipeline 成本呈乘性叠加，需建立预算预测器。",
-      "多线并行使关键路径模糊：张晓宇四线、吕梦瑶三线、廖泽钦三线并行，容易分散；需明确单一主线。",
-      "安全评测资源缺口：黄汛缺 Anthropic API，张浩楠缺 Claude/OpenAI key，导致基线对比无法闭环。",
-      "部分周报缺 CoT's CoT 或未标老师已知/未知，证据等级与价值估算随意，需规范模板。"
+      "成本超支与token消耗失控：郭耀琦1500+ SGD超预估一倍，乔伟单周50M tokens，多项目缺乏乘性成本模型。",
+      "证据等级普遍为B/C，多数项目停留在设计或原型阶段，缺少系统性实验验证，价值估算因此被高估。",
+      "多线并行导致聚焦不足：张笑宇并行三条高价值线加ICSE投稿，廖泽钦四条方向同时推进，分散了关键路径资源。",
+      "关键架构或优先级未定，依赖老师拍板：乔伟双Agent架构、万文渊Region PAI主线、张浩楠可信性论证方向、徐以佳先测哪条安全链，均阻塞进展。",
+      "真实数据/环境/API依赖未到位：张嘉毅等待工业环境、孙维松等待海通案例库、黄鑫鹏缺Anthropic API，影响可验证性。",
+      "部分报告价值金额估算缺乏客观校准（如郭文博估500-1500万、孙曼琪估1500元），容易误导资源分配。"
     ],
     "collaborationCandidates": [
-      {
-        "candidate": "冯业博 × 梁瑞超",
-        "reason": "quant 决策回放 harness 与经济学元认知模板可合并为带成本的自反思验证模块，共享 replay/客观信号机制。"
-      },
-      {
-        "candidate": "郭曜齐 × 李淳涵/王文渊",
-        "reason": "headroom 归一化评测协议可与 LMEE-Bench evidence gate 结合，形成多 benchmark 含金量校准与证据路由。"
-      },
-      {
-        "candidate": "张浩楠 × 郭文博 × 徐一佳",
-        "reason": "工具调用中间层、POA 架构、控制 gate 可统一为可审计的 agent 执行与裁决层。"
-      },
-      {
-        "candidate": "黄汛 × 廖杰 × 隋浩",
-        "reason": "SafeClaw 路由失效、EFSM Skill 扫描、动态时序确权可共享攻击样本与评测协议。"
-      },
-      {
-        "candidate": "孙晓 × 张晓宇",
-        "reason": "communication cutpoint bank 与 Intent Graph 可整合为多 agent 意图与沟通效果评估。"
-      }
+      "冯业博与梁瑞超：decision-replay harness与客观信号校验原则可以互相融合，形成通用的可验证决策基础设施。",
+      "李淳涵与万文渊：都在LMEE-Bench感知线上，李淳涵负责grounding诊断，万文渊负责internal attention/geometry evidence，可整合成感知与注意力协同路线。",
+      "黄鑫鹏与眭浩：Agent安全攻防互补，黄鑫鹏发现路由坍塌和越狱，眭浩做Skill IP动态防御，可共同构建Agent安全评估闭环。",
+      "侯欣萌与钱佳宇：论文claim-evidence评估与论文图表论证职责分配高度相关，可共享claim-driven评估协议。",
+      "廖泽钦与张邦海：具身智能身份保持与机器人执行能力边界，可结合身份感知和身体能力baseline构建统一执行层。"
     ],
     "teacherChecklist": [
-      "与郭曜齐开会：确认 Pro +10% / Verified +1-2% 是否够投 ICSE；批准 headroom 叙事与 ablation 范围；用乘性成本模型重估下周预算。",
-      "与冯业博确认：quant 上实盘 paper 前批准；parity 方案选型（submodule/包依赖/import）；是否将 network-traffic-perceptron 推论文。",
-      "为黄汛批准 Anthropic API；为张浩楠提供 Claude/OpenAI API key，否则安全基线与跨模型验证停滞。",
-      "与乔伟开会确定知己知彼 agent 架构；与郭文博确认 POA 架构组合（A/B/C），避免关键路径延期。",
-      "统一证据等级与成本预估纪律：要求乘性成本预算，管道单阶段修改必须重跑端到端对照；规范 CoT's CoT 已/未知标注。"
+      "与郭耀琦安排MEET：审查主结果是否够投ICSE、Verified +1-2%的headroom叙事、ablation范围如何在成本压力下收缩。",
+      "为冯业博确认实盘paper条件和parity机制选型（submodule/包依赖/import），并验收MIR投稿状态。",
+      "协调黄鑫鹏的Anthropic API权限，否则SafeClaw横评无法完成。",
+      "与乔伟开会敲定双Agent（知己知彼）架构，避免继续空转。",
+      "为张浩楠提供Claude/OpenAI API key，并讨论工具调用中间层可信性论证的方向取舍。",
+      "确认万文渊Region PAI是否作为internal attention主线优先推进，及3D imagination是否以geometry evidence轻量形式启动。",
+      "帮助徐以佳决定先测dependency/repair/artifact哪条安全链最有代表性，推动secure baseline落地。",
+      "关注周振宏周报横向/纵向分析上线后的真实使用反馈，判断是否扩大应用。"
     ]
   }
 }
