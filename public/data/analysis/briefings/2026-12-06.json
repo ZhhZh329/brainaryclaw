@@ -1,153 +1,148 @@
 {
   "key": "week:2026-12-06:briefing",
-  "generatedAt": "2026-12-08T01:02:26.368Z",
+  "generatedAt": "2026-12-10T19:01:46.130Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "ed5813ee1c57134117a312b0964f12fc871eea3e6c6780921f3f85c252dd12ac",
-  "contentHash": "ed5813ee1c57134117a312b0964f12fc871eea3e6c6780921f3f85c252dd12ac",
+  "inputHash": "dd47f849010ab377da22547a46f4dfaf8c9a66c15e76326d3de1139441d32713",
+  "contentHash": "dd47f849010ab377da22547a46f4dfaf8c9a66c15e76326d3de1139441d32713",
   "promptHash": "fd044858c100ec630703bd42902fd3fddf90c8cba2723bb99c9bbfecea4fd4c3",
   "result": {
-    "headline": "44份周报显示：评测协议与Agent调度成为硬进展主线；多智能体瓶颈在agent级调度而非硬件，RSI/RCA进入可复用PoA阶段，但近半未提交、多数证据仍为B/C，需推进留出验证与噪声基线。",
+    "headline": "多项目进入实测闭环：证据分层、约束驱动与评测可靠性成为本周主线；44/89 已提交，45 人未交。",
     "executiveSummary": [
-      "提交率约48%（44/91），仍有47人未交；硬进展集中在评测闭环、Agent调度、Skill组合与RCA。",
-      "郭文博在真实基准SkillTrustBench上跑通完整闭环，开发集F1 0.889 vs 留出集0.75，首次暴露“开发集好、留出集差”；用户点名基准成为验收标准。",
-      "张一禾用逐秒trace证明32路并发CPU占用仅35%，时间92%在等模型，瓶颈是agent级调度缺失，不是硬件资源。",
-      "廖杰将Skill组合问题定位为原子质量方差与过载反向效应，拆分必须来自文档结构单元、接口从候选集选，LLM只“挑”不“编”。",
-      "谢茂意把RCA沉淀为可复用PoA，按构建顺序倒着问根，同一套逻辑接入三个自进化场景，9场景结果逐项一致且无需调用模型。",
-      "杨彦晶FlashRSI在四个基准达到最优，三榜平均79.77%，总演化开销0.090B tokens，为基线1/2.4~1/15.4。",
-      "风险：多数创新证据等级B/C，样本量不足、对照无区分度、评测基础设施不稳定；需优先补留出集、噪声基线和独立复审。",
-      "本周值得老师关注：张一禾的调度发现，廖杰的Skill准入控制，郭文博的基准验收，谢茂意的RCA PoA。"
+      "本周提交 44 份，缺 45 份；已交报告含多项硬实验：AgentOS 并发定位到调度层、FlashRSI 四基准最优、Skill 组合揭示原子质量瓶颈、Keeper 真实主机复现完成。",
+      "多条 CoT's CoT 指向同一原则：用可复用的评测协议和证据层级替代单次结果，先排除基线噪声再谈改进。",
+      "Liao Jie 的 Skill 组合表明优化目标是任务成功而非成本，LLM 应只“挑”不“编”，原子必须是文档结构单元。",
+      "Guo Wenbo 在真实基准上出现开发集好、留出集差的典型反转，样本量 24 太小，需扩到 100+ 才可信。",
+      "Zhang Yihe 的 AgentOS 实验显示 32 路并发 CPU 仅 35%、磁盘 15%，瓶颈在 agent 调度缺失，AIOS 调度器有直接落地场景。",
+      "多份报告强调元认知要区分错误类型（格式/能力）、证据来源冲突先查日志、测试通过不代表契约成立。",
+      "人均成本与价值估算开始显式化，但多数仍为区间值或替代成本，需关注可验证的收入信号。"
     ],
     "sections": {
       "keyProgress": {
         "title": "关键进展",
         "people": [
-          "郭文博",
-          "张一禾",
-          "廖杰",
-          "谢茂意",
-          "杨彦晶",
-          "颜培",
-          "冯业博",
-          "张浩楠"
+          "Zhang Yihe",
+          "Yang Yanjing",
+          "Liao Jie",
+          "Guo Wenbo",
+          "Feng Yebo",
+          "Yan Pei",
+          "Yao Guangyu",
+          "Wang Juliang"
         ],
-        "whyItMatters": "这些硬进展把此前停留在方案层的验收、调度、Skill组合与RCA变成可执行、可复用的评测或模块；其中调度和Skill瓶颈判断直接改写下一步研究方向。",
-        "evidence": "SkillTrustBench留出集对比F1 0.75 vs 普通agent 0.842；32路并发CPU 35%、模型等待92%、N=32加速17.6倍；Skill拆分去重命中0、72处缺陷定向修复24个后59→0；FlashRSI四基准最优；Avast-CTU全量48,976报告元素表仅需补1个候选元素；AgentOS 90分钟长跑阻塞热力图。",
-        "action": "优先安排郭文博扩留出集到100例、张一禾将调度假设写成AIOS scheduler需求并做小规模干预实验、廖杰在更多题上验证2×3矩阵。"
+        "whyItMatters": "这些进展把方法从设计推到真实基准、真实主机、全量数据或留出验证，提供了可证伪的证据。",
+        "evidence": "AgentOS 32 路加速 17.6x、CPU 35%；FlashRSI 三榜平均 79.77%；Skill 组合 72 缺陷定向修复后 59→0；Keeper 真实主机 3 场景阳性对照；Avast-CTU 48,976 报告全量复现；WSI MIL 参数减少性能保持；RAG 权限撤销 CPU 中位降 17.96%。",
+        "action": "安排 1 对 1 跟进 Zhang Haonan 评测基础设施、Yao Guangyu 附件补交，并要求 Liao Jie/Guo Wenbo 下周给出留出复测或扩样计划。"
       },
       "teacherUnknown": {
-        "title": "老师先前未知的增量",
+        "title": "老师原本不知道的增量",
         "people": [
-          "郭文博",
-          "廖杰",
-          "姚光宇",
-          "张一禾"
+          "Liao Jie",
+          "Guo Wenbo",
+          "Yao Guangyu",
+          "Feng Yebo",
+          "Zhang Yihe",
+          "Yan Pei"
         ],
-        "whyItMatters": "这四项均来自本周首次真实数据或系统实验，推翻/修正了原有判断：评测样本量决定改进能否被检出、Skill瓶颈在质量方差不在数量、性能验收需三指标分离、OS调度器看不到agent导致并发瓶颈。",
-        "evidence": "郭：开发集F1 0.889 vs 留出0.75且每类仅8样本；廖：去重真实组合命中0、3/17配对过载反向；姚：CPU中位降17.96%但4/6未过一致性门槛；张：32路resource idle, 92%等待模型。",
-        "action": "教授可在下周单独与四人核对原始数字，确认这些结论进入团队公共知识库。"
+        "whyItMatters": "这些是本周真正的新认知，多数有直接数据支撑，可改变后续方法设计或验收标准。",
+        "evidence": "Liao Jie：过载反向效应 3/17、LLM 冻结编译 0 合规；Guo Wenbo：留出集 F1 0.75 低于普通 agent 0.842；Yao Guangyu：中位降 17.96% 但 4/6 改善未过门槛；Feng Yebo：抽象规则远角检索 0.375 vs 原话 0.500；Zhang Yihe：卡顿来自同时动作而非资源耗尽；Yan Pei：28 倍数据只新增 6 种元素、32 个 API 占 0.04%。",
+        "action": "老师重点阅读这些人的 CoT's CoT；要求他们下周附带原始数据和对照表，并指定一人把“准入控制/证据分层”提炼为 Brainary workflow。"
       },
       "risks": {
-        "title": "风险与证据缺口",
+        "title": "主要风险",
         "people": [
-          "全体",
-          "张浩楠",
-          "周子阳",
-          "邹晨豫",
-          "张先浩等"
+          "Zhang Haonan",
+          "Yao Guangyu",
+          "Guo Wenbo",
+          "Zhou Ziyang",
+          "未提交者"
         ],
-        "whyItMatters": "多数报告以设计或小样本实验结束，证据等级B/C；提交率仅48%；评测基础设施不稳定，部分对照无区分度；若直接据此写论文或申请资源，会被审稿人质疑。",
-        "evidence": "47/91未交；郭文博留出集每类8样本；张浩楠原评分依赖出网不稳定，33/42位置缺原分；周子阳E2未授权、11.1%丢失率为单对运行无法统计；邹晨豫新版未观测搬运两组均60%无整体提升；FairGovern 21条事件可评估。",
-        "action": "要求高风险项目先提交原始记录补件；建立“证据等级-结论语气”对照表，禁止将B/C当A表述。"
+        "whyItMatters": "若不处理，可能造成错误结论发布、评测不可复现、研究资源浪费。",
+        "evidence": "Zhang Haonan：只有 6 题有原分，Brainary 0/2 vs Terminus2 4/4，网络/依赖故障导致大量缺分；Yao Guangyu：4 项原始附件未回传，放行时序未核实；Guo Wenbo：24 样本太小，留出差一个样本 F1 摆动 0.1；Zhou Ziyang：重复运行丢失率约 10%，单次比较不能证伪；45 人未交，可能掩盖进展或问题。",
+        "action": "风险升为“有上报”；设置 3 天内补齐附件与网络核验；对未提交者批量提醒并记录到项目看板。"
       },
       "followUps": {
-        "title": "下周必须跟进的验证/动作",
+        "title": "需要跟进的动作",
         "people": [
-          "郭文博",
-          "姚光宇",
-          "张浩楠",
-          "周子阳",
-          "杨彦晶",
-          "廖杰"
+          "Zhang Haonan",
+          "Yao Guangyu",
+          "Guo Wenbo",
+          "Liao Jie",
+          "未提交者"
         ],
-        "whyItMatters": "这些是少数能在下周形成A级证据或解锁下一阶段的关键动作，错过会拖慢多个项目的关键路径。",
-        "evidence": "郭：留出集扩至100例并重跑；姚：执行54条配对回放并核对放行时序；张：修复uv后仅补NOP对照，保留已核验参考解；周：申请噪声基线实验（同配置多次重复运行）；杨：完成ACL复现材料与论文写作；廖：15题1 seed扩展为多题零调参。",
-        "action": "教授授权相关资源（GPU、API、评测节点），并明确未达门槛不进入下一轮。"
+        "whyItMatters": "这些动作能直接决定下周能否形成可靠结论或发表。",
+        "evidence": "Zhang Haonan 需补 uv 下载后只补 NOP；Yao Guangyu 需执行 54 条配对回放；Guo Wenbo 需将留出集扩到 100 例并降低弱模型对照组成本；Liao Jie 需把 2×3 矩阵在 SkillsBench 上多题零调参跑出主结果；未提交者需回到 100% 提交率。",
+        "action": "下周老师例会前，把上述动作列入议程，指定负责人和验收标准。"
       },
       "assets": {
         "title": "可复用资产",
         "people": [
-          "郭文博",
-          "谢茂意",
-          "廖杰",
-          "杨彦晶",
-          "颜培",
-          "张浩楠"
+          "所有提交者"
         ],
-        "whyItMatters": "这些资产可复用到其他项目，降低重复建设：用户基准验收协议、RCA PoA、Skill拆分校验器、FlashRSI复现包、全量元素周期表、冻结评测回执结构。",
-        "evidence": "郭：8项自动测试覆盖验收规则；谢：RCA PoA 9场景逐项一致；廖：算子库管线+拆分纪律校验器+接口候选集；杨：ACL复现包零重叠、锚点激活率100%；颜：全量行为路径/元素表与分歧案例；张：评测恢复单位按阶段/试次。",
-        "action": "指定专人将这6类资产注册到Brainary memory，并标记来源与使用限制。"
+        "whyItMatters": "这些资产是 Brainary 平台长期能力的基础，避免重复建设。",
+        "evidence": "评测协议：Feng Yebo 清空/带走/目标环境/对照四栏；Liao Jie 2×3 基线矩阵与拆分纪律校验器；Guo Wenbo 用户基准锁定与留出集验收；Yao Guangyu 配对回放与留出盲测；Yan Pei 全量元素表累积曲线；Zhang Haonan 评测回执结构；Sun Kairan 220 条迁移关系数据集；Hu Zhichao 参数敏感性配置；Wang Juliang 轻量化评测流程；Huang Xun 三层防护 Framework 与 9 类验收实例。",
+        "action": "指定一位同学汇总为 Brainary 模块/工作流清单，按‘可运行、可版本、可追溯’分类入库。"
       },
       "peopleToRead": {
-        "title": "建议老师优先阅读的周报",
+        "title": "老师应重点阅读的人",
         "people": [
-          "张一禾",
-          "廖杰",
-          "郭文博",
-          "谢茂意",
-          "姚光宇",
-          "杨彦晶"
+          "Liao Jie",
+          "Guo Wenbo",
+          "Yao Guangyu",
+          "Zhang Yihe",
+          "Feng Yebo",
+          "Xie Maoyi"
         ],
-        "whyItMatters": "这些人的周报包含老师最需要决策的信息：AIOS scheduler方向、Skill组合是否值得投入、基准验收平台化、RCA自动化可复制性、权限感知RAG验收设计、FlashRSI结果可信度。",
-        "evidence": "张一禾有逐秒时间线和热力图；廖杰有拆分审计和反向效应数据；郭文博有真实基准完整闭环；谢茂意有RCA跨场景复用；姚光宇有配对回放方案；杨彦晶有全量评测与开销对比。",
-        "action": "教授可先看这六份，再决定是否召集一次跨项目调度/评测会议。"
+        "whyItMatters": "这些报告包含本周最硬的方法论增量或风险信号，适合在组会直接讨论。",
+        "evidence": "Liao Jie 提供原子质量约束的完整数据链；Guo Wenbo 展示真实基准的验收闭环与成本结构；Yao Guangyu 的时序证据与选型盲测是权限 RAG 的关键；Zhang Yihe 的 90 分钟时间线是 AIOS 调度的直接场景；Feng Yebo 的证据层级和协议复用最有跨项目价值；Xie Maoyi 的 RCA 按构建顺序倒查接进自进化。",
+        "action": "建议老师下周优先一对一或小组会与他们过原始数据，确定哪些可以晋升为 Brainary 的 benchmark/模块。"
       }
     },
     "sectionCards": [
       {
         "id": "key-progress",
         "title": "关键进展",
-        "oneLine": "真实基准闭环、Agent调度瓶颈、Skill准入控制、RCA PoA成为本周硬核成果。",
-        "count": 6
+        "oneLine": "多项硬实验完成：AgentOS 定位调度瓶颈、FlashRSI 四基准最优、Skill 组合揭示原子质量、Keeper 真实主机复现。",
+        "count": 8
       },
       {
         "id": "teacher-unknown",
-        "title": "老师先前未知的增量",
-        "oneLine": "评测样本量决定改进能否检出、Skill瓶颈在质量方差、性能验收需三指标分离、OS调度器看不到agent。",
-        "count": 4
+        "title": "老师原本不知道的增量",
+        "oneLine": "六人给出带数据的新认知，包括过载反向效应、留出反转、协议复用、调度层瓶颈等。",
+        "count": 6
       },
       {
         "id": "risks",
-        "title": "风险与证据缺口",
-        "oneLine": "提交率48%、多数证据B/C、评测基础设施不稳、部分对照无区分度。",
+        "title": "主要风险",
+        "oneLine": "评测基础设施故障、附件缺失、样本过小、噪声基线未量化，以及 45 人未提交。",
         "count": 5
       },
       {
         "id": "follow-ups",
-        "title": "下周必须跟进的验证/动作",
-        "oneLine": "扩留出集、执行配对回放、修复uv补对照、申请噪声基线、完成复现包、扩Skill评测。",
-        "count": 6
+        "title": "需要跟进的动作",
+        "oneLine": "补评测缺失、执行配对回放、扩样降本、跑出 Skill 主结果、催交周报。",
+        "count": 5
       },
       {
         "id": "assets",
         "title": "可复用资产",
-        "oneLine": "验收协议、RCA PoA、Skill拆分校验器、复现包、全量元素表、冻结评测回执结构。",
-        "count": 6
+        "oneLine": "评测协议、基准矩阵、回执结构、迁移数据集、防护框架等多类可沉淀为 Brainary 模块。",
+        "count": 10
       },
       {
         "id": "people-to-read",
-        "title": "建议老师优先阅读的周报",
-        "oneLine": "张一禾、廖杰、郭文博、谢茂意、姚光宇、杨彦晶的周报最值得决策前审阅。",
+        "title": "老师应重点阅读的人",
+        "oneLine": "Liao Jie、Guo Wenbo、Yao Guangyu、Zhang Yihe、Feng Yebo、Xie Maoyi 六位最值得优先讨论。",
         "count": 6
       }
     ],
     "closingAdvice": [
-      "立即把郭文博的留出集验证和姚光宇的配对回放作为下周硬门槛，未达标不进入扩大实验。",
-      "将张一禾的调度发现转化为AIOS scheduler的需求清单，先在16/32路下做最小干预实验验证能否消除启动撞车。",
-      "对廖杰的Skill拆分纪律和谢茂意的RCA PoA做联合评审，评估能否合并为Brainary的tool orchestration/cognitive control模块。",
-      "建立团队级证据等级审计：所有B/C结论须并列噪声基线或敏感性分析，47份未交周报由助教追踪并补齐关键数字。",
-      "老师本周最应学会：多agent并发瓶颈在agent级调度而非硬件；评测集样本量由想检出的改进幅度决定；Skill组合增益来自裁剪与准入而非堆叠。"
+      "把“先拿到可复现的证据，再谈改进”设为本组默认工作流；未过证据门槛的结论一律标为 C 级或“待验证”。",
+      "责成 Liao Jie 与 Zhang Yihe 在下周给出可复用的准入控制/agent 调度原型，作为 Brainary cognitive control 和 tool orchestration 的落地候选。",
+      "对评测基础设施故障（Zhang Haonan）和附件缺失（Yao Guangyu）立即启动补救，避免整条研究线因工程问题停滞。",
+      "对 45 名未提交者执行 48 小时提醒，并要求未提交风险与进展同步到项目看板。",
+      "引导团队把本周多条 CoT's CoT 收敛为统一模板：证据等级、作用域、替代解释、留出/盲测、自动化潜力、沉淀形式。"
     ]
   }
 }
