@@ -1,105 +1,118 @@
 {
   "key": "week:2026-05-24:horizontal",
-  "generatedAt": "2026-12-07T23:03:59.936Z",
+  "generatedAt": "2026-12-21T00:03:01.353Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "f45c1e479db8caf90afde934ccf3adb28c03f937bf51b2bd511064a10195f2e7",
-  "contentHash": "f45c1e479db8caf90afde934ccf3adb28c03f937bf51b2bd511064a10195f2e7",
+  "inputHash": "1fb7fd5f785d3136691ac09b86b815d6b682de346f64a951f55621abbef2909b",
+  "contentHash": "1fb7fd5f785d3136691ac09b86b815d6b682de346f64a951f55621abbef2909b",
   "promptHash": "d5dbdfc5549acc1104e527368173d8297b203b85695a994e292ae089aedc6b71",
   "result": {
-    "submissionStatus": {
-      "total": "共62人",
-      "submitted": "已提交43人",
-      "missing": "未提交19人",
-      "missingNames": "陈华宝、党文静、何志祥、胡连宇、黄一帆、贾小俊、李谦坤、李彦洲、刘承越、吕梦瑶、吕业、马思远、马晓月、宋苏文、孙维松、孙宇强、王冲、张静瑶、赵轩悦"
-    },
-    "overallRead": "本周周报整体呈现明显分化：少数报告具备高认知增量、硬实验证据和可操作的下一步，多数仍停留在设计或调研阶段，金额估算普遍虚高。最值得关注的信号集中在长任务目标漂移、动态元认知、研究线止损机制、Agent安全执行抢跑、以及Auto-research的taste缺陷。",
+    "submissionStatus": "本周在册约63人，已提交43份周报，仍有20人未提交；整体提交率约68%，部分报告在截止时间前后完成。",
+    "overallRead": "本周高质量研究信号集中在五条主线：一是长时程agent目标漂移被归因为后训练缺少month-level goal分解数据，并提出从fuzzer commit历史反推ground truth；二是负结果驱动的kill criterion和线间元认知，暴露自动化科研缺止损机制；三是安全路由的格式脆弱与越权执行，证明软路由必须配强制类型拦截；四是记忆系统的瓶颈从存储转向检索与经验组织，需要渐进式披露和episodic retrieval；五是实验协议审计（如PGD matched vs stress）与弱监督窗口策略的机制解释。工程侧Li Wenke的headless商业平台适配层和Feng Yebo的brainary-quant合并决策同样具有决策价值。整体证据等级中高，但部分选题仍停留在设计或调研阶段，缺少数值验证。",
     "ranking": [
       {
-        "name": "Cao Zong",
-        "reason": "将Goal Drift抽象为核心研究问题，提出commit复刻补后训练数据缺口，证据等级A，价值推理5亿-50亿品类级，项目管理和下一步动作清晰，直接支撑Brainary阶段2-3。"
+        "rank": 1,
+        "name": "曹宗",
+        "userId": "8361113463",
+        "signal": "Goal Drift问题与commit复刻数据工程",
+        "whyDecisionUseful": "将长时程agent不稳定重新定位为后训练缺month-level goal分解数据，提出从fuzzer commit历史反推ground truth；直接支撑Brainary外部goal注入层，兼具高金额价值与A级证据。",
+        "evidenceLevel": "A级",
+        "recommendedAction": "批准启动commit复刻试点，并确认该路线为阶段2数据基础。"
       },
       {
-        "name": "Feng Yebo",
-        "reason": "动态metacog策略从stub到实现，提出多层记忆即渐进式披露，价值130-210万；且建议Claude Code源码审阅，对Brainary工程化有即时借鉴，项目管理极细。"
+        "rank": 2,
+        "name": "冯业博",
+        "userId": "581354334",
+        "signal": "brainary-quant合并主线与渐进式披露记忆",
+        "whyDecisionUseful": "独立仓库平行开发被证伪，明确合并到Brainary主线；动态metacog与三方对账层是可直接回灌主框架的能力，CoT's CoT证据B/A。",
+        "evidenceLevel": "B/A级",
+        "recommendedAction": "确认合并节奏与官方module接收，优先完成reconciliation脚本。"
       },
       {
-        "name": "Guo Yaoqi",
-        "reason": "用49实例paired评测证伪regression并果断砍线，显式提出kill criterion和线间元认知，证据L2，金额$50K诚实回落，是本周最硬的负结果决策。"
+        "rank": 3,
+        "name": "郭耀琦",
+        "userId": "8745283141",
+        "signal": "负结果驱动的kill criterion与线间元认知",
+        "whyDecisionUseful": "用paired ablation实测回归差分-2~4%后主动砍线，暴露自动化科研缺止损机制；提出组合层认知控制，对研究组合管理有直接启发。",
+        "evidenceLevel": "L2/B级",
+        "recommendedAction": "约MEET对齐砍线决策和跨环境可迁移赛道定义。"
       },
       {
-        "name": "Hou Xinmeng",
-        "reason": "MIRAGE在ASB上取得+8.5% ASR，且提出稀疏反馈群体级反思和对抗双视角反思，证据等级A/B，金额130万，项目管理完整。"
+        "rank": 4,
+        "name": "黄迅",
+        "userId": "7490741687",
+        "signal": "安全路由的格式脆弱与越权执行",
+        "whyDecisionUseful": "发现即使路由触发85%，模型仍会因自然语言格式扰动抢跑执行；证明仅靠prompt软路由不够，需要强制类型拦截，为Brainary认知控制提供A级证据。",
+        "evidenceLevel": "A级",
+        "recommendedAction": "协助推进Anthropic API获取，并优先固化SafeClaw trajectory评测协议。"
       },
       {
-        "name": "Li Wenke",
-        "reason": "Playwright headless升格为agent×商业软件接口层，5平台+4内容平台落地，可观测性升级，证据A，金额估算合计超千万，工程硬进展突出。"
+        "rank": 5,
+        "name": "黄一坦",
+        "userId": "8329017256",
+        "signal": "静态-动态-oracle三层证据授权与真实BAC漏洞",
+        "whyDecisionUseful": "区分static_likely/dynamic_confirmed/not_executed，为安全agent建立诚实证据分级；新增2个现实漏洞，开始大规模实证研究。",
+        "evidenceLevel": "B级",
+        "recommendedAction": "确认大规模样本筛选标准和漏洞披露节奏。"
       },
       {
-        "name": "Huang Xun",
-        "reason": "发现安全路由触发后仍存在执行抢跑，将问题从意图识别推向执行克制力，证据A/B，金额60万，明确需要Anthropic API资源。"
+        "rank": 6,
+        "name": "李文可",
+        "userId": "8628282471",
+        "signal": "headless浏览器作为agent×商业软件接口层",
+        "whyDecisionUseful": "同一套基础设施已支撑5个LLM平台+4个内容平台，验证GUI-as-CLI适配层可复用；多平台观测和意图采集闭环形成商业情报产品雏形。",
+        "evidenceLevel": "A级",
+        "recommendedAction": "确认垂直行业样例和多平台GEO评测口径。"
       },
       {
-        "name": "Li Chunhan",
-        "reason": "LMEE-Bench +5pt，adapter-only实验提供干净归因，证明视觉表征瓶颈，证据B，金额180万，硬数据支撑失败驱动模块加法。"
+        "rank": 7,
+        "name": "侯新萌",
+        "userId": "8280824559",
+        "signal": "群体级稀疏反馈反射与异质性诊断",
+        "whyDecisionUseful": "MARS迁移到攻击优化取得+8.5% ASR，抽象出SparseFeedbackReflector和HeterogeneityProbe，对Brainary memory与控制层有直接模块化价值。",
+        "evidenceLevel": "B/A级",
+        "recommendedAction": "支持完成对比矩阵和angle消融，评估模块抽象。"
       },
       {
-        "name": "Wang Suyuan",
-        "reason": "AdvTaint在新CVE上泛化验证，提出失败经验应压缩为Boundary而非直接指导，证据A/B，金额200万级，项目管理纠偏清晰。"
-      },
-      {
-        "name": "Zhang Jiayi",
-        "reason": "将测试单位从请求-响应升级为探测序列-状态轨迹，把VBC状态转移槽与执行层卡点合流，证据B/B/C，金额850-1600万，洞察全面。"
-      },
-      {
-        "name": "Sun Xiao",
-        "reason": "task-state episodic memory runtime跑通，证明不同family需要不同记忆拓扑（BPT需versioned agreement），证据A，论文级诊断点清楚。"
-      },
-      {
-        "name": "Qian Jiayu",
-        "reason": "指出auto-research核心短板是taste，提出paper-stated limitation与experiment-discovered failure区分，证据A-，金额230万，管理完善。"
-      },
-      {
-        "name": "Xie Maoyi",
-        "reason": "kernel bug挖掘聚焦invariant family，sibling-fix reverse search证据A，金额24万保守合理，方法论积累扎实。"
+        "rank": 8,
+        "name": "张嘉怡",
+        "userId": "8754140321",
+        "signal": "探测序列-状态轨迹断言与VBC管理单位",
+        "whyDecisionUseful": "提出backend测试应从单次响应断言升级为多步探测状态轨迹，并定义可验证行为单元九元组；直接卡在agent生成代码验证瓶颈。",
+        "evidenceLevel": "B/C级",
+        "recommendedAction": "确认Test Agent主攻方向，避免范式整理挤占实验时间。"
       }
     ],
     "topSignals": [
-      "Goal Drift是长任务agent结构化失败，commit复刻可补month-level goal分解数据缺口（Cao Zong）",
-      "动态metacog策略必须独立于生成者实现，且多层记忆本质是渐进式披露（Feng Yebo）",
-      "单标量优化型auto-research缺kill criterion，需要线间元认知来止损（Guo Yaoqi）",
-      "安全路由触发≠执行克制，Agent会直接越权抢跑，需强类型系统拦截（Huang Xun）",
-      "Playwright headless是agent时代商业软件的操作面基础设施，非反爬工具（Li Wenke）",
-      "Auto-research的瓶颈不是生成而是taste，需experiment-driven gap discovery（Qian Jiayu）",
-      "失败经验应提炼为Boundary约束解空间，而非直接prompt指导（Wang Suyuan）",
-      "通信有效性必须用episodic memory runtime追踪，不同任务家族需要不同state ontology（Sun Xiao）"
+      "长时程goal漂移源于后训练数据缺口，commit复刻可补month-level goal分解ground truth",
+      "负结果应该触发自动化kill criterion，需要线间元认知来止损",
+      "安全路由的格式脆弱导致越权执行，软路由必须配强制解析拦截",
+      "记忆系统瓶颈从存储转向检索与经验组织，需要渐进式披露和episodic retrieval",
+      "实验协议（如PGD matched vs stress）必须显式审计，弱监督窗口策略需机制解释"
     ],
     "commonRisks": [
-      "大量报告停留在设计/调研阶段，缺乏实验数据，证据等级多为B/C甚至C。",
-      "金额估算普遍偏高且方法粗糙，部分直接给出天价但无严谨市场依据（如2000万、1600万）。",
-      "多个项目依赖未解决的外部资源：Anthropic API、GPU服务器、护网时段限流。",
-      "EMNLP/ICSE投稿截止挤压长期系统项目，部分研究线降速。",
-      "协作依赖学生进度，如MAS scam taxonomy、game testing因毕设/考试停滞。",
-      "少数报告严重不完整：Wu Jiahui报告被截断，Ke Changbo、Yang Bo内容过于简略。"
+      "部分高价值方向仍停留在设计方案或调研阶段，缺少数值实验验证和可复现结果",
+      "资源瓶颈突出：Anthropic API/GPU服务器/本地算力限制制约实验推进",
+      "多个报告将证据等级标为A但缺乏对照统计或系统消融，存在证据强度高估",
+      "项目并行度高，投稿deadline挤压长期系统研究时间",
+      "部分周报缺少金额、项目管理细节或下一步最小可验证动作，难以跟踪执行"
     ],
     "collaborationCandidates": [
-      "Cao Zong的commit复刻需对接Feng Yebo的Brainary主线、Huang Yitan的memory schema、Sun Kairan的retrieval机制，形成数据-记忆-检索联合。",
-      "Feng Yebo建议的Claude Code源码审阅可输出工程取舍备忘录，供Brainary团队改进prompt engineering、tool use、context压缩。",
-      "Li Wenke的Playwright基础设施可支撑Huang Xun的SafeClaw评测、Agent安全测试、用户意图识别等场景，统一底层能力。",
-      "Wang Suyuan的coverage-based Boundary与Huang Yitan的oracle验证、Zhang Jiayi的probe sequence可联合构建漏洞验证与测试的闭环模块。",
-      "Hou Xinmeng的MIRAGE与Huang Xun的DARWIN均涉及红队自动化，可探讨非对称反思模块与稀疏反馈反射器的复用。",
-      "Sun Xiao的episodic memory与Sun Kairan的retrieval评分、delta总结可互补，形成跨agent经验组织方案。"
+      "曹宗（Goal Drift）+ 冯业博（动态metacog）：共同设计Brainary外部goal锚定与置信度校准机制，共享长时程失败轨迹数据。",
+      "黄迅（越权执行）+ 郭文博（Skill Guard）：将执行约束力与workflow-level风险建模结合，构建Agent工具调用安全护栏。",
+      "李文可（headless基础设施）+ 孙蔓淇（包管理器恶意代码红队）：利用统一采集框架收集PyPI/NPM生态数据，支撑strategy-guided red teaming。",
+      "孙凯然 / 马晓宇（episodic memory检索）+ 张小雨（Brainary parsing）：统一流式记忆的检索与感知路由，测试渐进式披露在跨模态任务的效果。",
+      "张嘉怡（状态轨迹测试）+ 谢茂一（kernel invariant propagation）：用多步探测序列验证隐式状态不变式，迁移到系统级漏洞挖掘。"
     ],
     "teacherChecklist": [
-      "确认Zhang Haonan EMNLP投稿是否挂名作者。",
-      "协助Huang Xun获取Anthropic API与GPU服务器节点。",
-      "与Feng Yebo确认brainary-quant合并主线的节奏（一次性大PR vs 分阶段小PR），并决定动态metacog是否作为官方module。",
-      "与Guo Yaoqi确认砍掉regression、聚焦纯BRT的方向收缩，以及skill distill跨环境可迁移赛道是否成立。",
-      "关注Cao Zong的commit复刻计划，协调资源作为阶段2数据基础，本周开始复刻自身Venom commit。",
-      "审阅Cao Zong关于month-level goal分解数据在后训练不存在的判断，是否立项为Brainary核心能力。",
-      "处理19名未提交周报学生。",
-      "要求金额估算过高的学生（如Ma Xiaoyu 2000万、Zhang Jiayi 1600万）补充更严谨的市场依据或替代成本计算。"
+      "与曹宗确认commit复刻作为阶段2数据基础，并协调开源fuzzer项目获取",
+      "与冯业博讨论brainary-quant合并节奏和动态metacog是否收为官方module",
+      "审批黄迅的Anthropic API与GPU服务器资源，解除安全评测阻塞",
+      "与郭耀琦组织MEET，确认砍掉regression和跨环境可迁移赛道",
+      "检查李文可下周压测与多平台GEO报告，确认商业产品评估口径",
+      "要求高证据等级报告补充对照统计或benchmark定义，避免过度承诺",
+      "提醒学生下周控制投稿对系统研究时间的挤压，优先完成关键实验"
     ]
   }
 }
