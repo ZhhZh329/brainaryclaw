@@ -1,0 +1,54 @@
+{
+  "key": "innovation:person:zhang-yihe:2026-12-20",
+  "generatedAt": "2026-12-21T01:03:57.525Z",
+  "provider": "deepseek",
+  "model": "deepseek-v4-pro",
+  "reasoningEffort": "high",
+  "inputHash": "f581bb6d87c39f2801eba49a604d9c95ac6168db7c426ecbb1add0cc2ca7e1a5",
+  "contentHash": "f581bb6d87c39f2801eba49a604d9c95ac6168db7c426ecbb1add0cc2ca7e1a5",
+  "promptHash": "bf2ddf02742a0fe5a3725c366c40e9f709ba1ad8be9317a8d94674e714368321",
+  "result": {
+    "name": "Zhang Yihe",
+    "week": "2026-12-20",
+    "ideas": [
+      {
+        "ideaId": "2026-12-20/zhang-yihe:idea-1",
+        "essence": "在sched_ext设关键队列，让验证高于普通agent工作且不被饿住，以保持判定稳定。",
+        "origin": "多agent并发跑SWE-bench时任务判定不一致。",
+        "keyMoves": [
+          "发现翻转任务都在验证阶段遇重命令扎堆",
+          "对比验证放在普通agent之下、同级、关键队列三种位置",
+          "观察到翻转数从10降到7再降到4",
+          "意识到调度器首要约束是不改结果"
+        ],
+        "innovationKernel": "首次把判定不变作为agent批量调度硬约束，并在内核调度层实现。",
+        "reusablePattern": "从异常翻转定位到阶段冲突，用分级对比确定关键优先级，把不变量设为调度硬约束。"
+      },
+      {
+        "ideaId": "2026-12-20/zhang-yihe:idea-2",
+        "essence": "以前瞻记忆接口连接上层意图与kernel资源状态，形成认知调度与系统调度闭环。",
+        "origin": "命令门控只能被动限流，上层编排缺少资源状态参考。",
+        "keyMoves": [
+          "由前瞻记忆scheduler提示调度器应知道将来要做什么",
+          "对照三层调度发现上层知意图缺资源、kernel知资源缺意图",
+          "识别前瞻记忆为缺失接口"
+        ],
+        "innovationKernel": "把认知三层（觉察、权衡、元认知）与系统三层（准入、门控、CPU调度）一一对应，形成application到kernel闭环。",
+        "reusablePattern": "从外部理论提示映射到系统层级缺口，用新接口连接信息不对称。"
+      },
+      {
+        "ideaId": "2026-12-20/zhang-yihe:idea-3",
+        "essence": "用23个未改动程序的同轮平均变化作为主机速度指数校正全部数字并画噪声带。",
+        "origin": "宿主机load约50，轮间差±6%与待测优化收益同量级，lean三轮恰逢主机快。",
+        "keyMoves": [
+          "看到不校正时agent核开销降7.1%与机制预期不符",
+          "注意到未改动程序也一起变快",
+          "决定用它们做同轮对照"
+        ],
+        "innovationKernel": "简单可复用的开销测量校正方法，避免把主机波动当成优化收益，可写入observer论文方法论。",
+        "reusablePattern": "测量混杂外部波动时，用未改变对象作同轮基线校正并用组内差异估计噪声。"
+      }
+    ],
+    "overallPattern": "本周三个Idea均从测量波动或调度缺口出发，通过对照、层级映射或同轮基线把隐蔽约束显式化并转化为可执行机制。"
+  }
+}
