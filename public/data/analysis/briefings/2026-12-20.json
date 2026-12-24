@@ -1,207 +1,142 @@
 {
   "key": "week:2026-12-20:briefing",
-  "generatedAt": "2026-12-21T01:04:27.652Z",
+  "generatedAt": "2026-12-24T15:01:08.567Z",
   "provider": "deepseek",
   "model": "deepseek-v4-pro",
   "reasoningEffort": "high",
-  "inputHash": "d1c4433806045416952f5aa5f9e78b2865f16c9dfb2d604fa7377de3ccfe88ed",
-  "contentHash": "d1c4433806045416952f5aa5f9e78b2865f16c9dfb2d604fa7377de3ccfe88ed",
+  "inputHash": "76c19e5f157757a225ccfe166d3190eb9877704152868b637f15de554cf8d94a",
+  "contentHash": "76c19e5f157757a225ccfe166d3190eb9877704152868b637f15de554cf8d94a",
   "promptHash": "fd044858c100ec630703bd42902fd3fddf90c8cba2723bb99c9bbfecea4fd4c3",
   "result": {
-    "headline": "12月20日周报：36/91提交，量化进展集中在少数项目，多数仍停留在概念或小样本验证",
-    "executiveSummary": [
-      "本周提交36/91（39.6%），55人未交；提交率偏低，需立即跟进缺报原因。",
-      "硬进展集中在少数项目：Zhang Yihe的sched_ext关键队列使验证被翻转数从10降至0；Miao Zhongqi多智能体判责WW+3.62pp、TE+1.52pp；Wu Zhizhen 3D配准仅净增5个判对，95%CI含0。",
-      "多条CoT's CoT强调过程核验：规则需要执行证据、多步测试需记录步骤依赖、拒绝发生在哪一层要分层统计。",
-      "教授新增认知：跨攻击族记忆投毒制造归因盲区、DMN与免疫双态、资源争抢会改变benchmark判定、gating会误拦截有效迁移。",
-      "多数项目仍处于概念/设计或小样本验证：Huang Xun的免疫框架无代码，Sui Hao的跨族攻击未实验，Hu Lianyu无量化，Kevin方向未定。",
-      "自动化沉淀方向明确但落地少：evaluation protocol、memory schema、evidence gate、process verification被反复提出。",
-      "下周应强制“设计完成即验证”，并追缴55份未交周报，避免空转。"
-    ],
+    "headline": "AgentOS 内核调度取得硬数据验证，但整体实验证据不足",
+    "executiveSummary": "本周共 36/89 人提交周报，整体证据以设计推导和初步验证为主，硬数据高度集中在少数项目。最显著的硬进展来自 Zhang Yihe：将验证任务放入 sched_ext 关键队列后，SWE-bench Multilingual 判定翻转从 10 次降至仅基线 4 次，证明资源争抢会改变评测结果。Wu Zhizhen 构建家庭四库并观测局部定位改善，但分类净增仍在置信区间边界。Yan Pei 从 48,976 份恶意软件轨迹中提取出 113 个“化合物”，覆盖全量 90% 键实例，且包含 62 个不在已知清单中的结构。Huang Xun 完成 Agent Immune System v1.1 框架与 DMN 结合构思，Sui Hao 设计出跨攻击族方法，但两者均未进入实验阶段，属高风险高潜力概念。CoT‘s CoT 层面高频出现“规则与执行分离”“证据可追溯”“分层拒绝原因”“设计完成后必须实证”等共识，表明团队整体元认知在提升。项目价值判断多为条件估值或暂不估值，需真实数据和市场验证支撑。下周应优先推进已具备 A 级证据的受控实验，并为概念性工作设立强制验证门禁。",
     "sections": {
       "keyProgress": {
-        "title": "关键硬进展",
+        "title": "本周关键硬进展",
         "people": [
           "Zhang Yihe",
-          "Miao Zhongqi",
           "Wu Zhizhen",
-          "Feng Yalin",
-          "Hu Zhichao",
-          "Zhou Zhenhong",
-          "Xu Yijia",
-          "Yan Pei"
+          "Yan Pei",
+          "Huang Xun",
+          "Sui Hao",
+          "Miao Zhongqi"
         ],
-        "whyItMatters": "这些项目提供了可复核的定量结果或可复用资产，是本周最有决策价值的证据。",
-        "evidence": [
-          "Zhang Yihe：sched_ext关键队列下，除基线本身4个外不再多出判定翻转；同一机制兼容SWE-bench和Terminal-Bench。",
-          "Miao Zhongqi：WW准确率40.76%→44.38%，TE 30.59%→32.12%；下游图隐藏的H综合准确率37.80%。",
-          "Wu Zhizhen：加入三维配准后423个目标判对数313→318，95%CI −0.24至+2.99pp；开口定位误差7.71%→6.48%。",
-          "Feng Yalin：TheoremGraph本地导入1,178万条语句、87万候选术语；经验迁移实验893次解题。",
-          "Hu Zhichao：BGL检索库污染剔除后F1 0.9340→0.9978；MAGIC/FLASH下游实验显示训练与检测侧上下文需求不同。",
-          "Zhou Zhenhong：TAPS-Bench六类场景、309反事实样本；Audio LTM修订；Idea2AutoEval完成4类320题生成。",
-          "Xu Yijia：15个candidate branch人工复核，9/15机制合理，其中3个历史未实现但当时合理。",
-          "Yan Pei：从9,046,921对象实例中提取113个化合物，解释90%键实例；留一家族解释率仅21%–100%，泛化差。"
-        ],
-        "action": "下周复核这些结果的方差/置信区间和独立重复实验；对仍无基线或CI含0的项目，优先补最小对照。"
+        "whyItMatters": "这些进展为后续大规模实验和系统集成提供了可复用的数据和模块基础。",
+        "evidence": "Zhang Yihe 的验证保护效果：验证排在普通 agent 之下时 10 个判定翻转，同级时 7 个，进入关键队列后仅剩基线 4 个；Wu Zhizhen 的家庭四库 v2.0 收录 2270 个物体、1437 个功能、1430 个事件、302 个系统，局部定位误差从 7.71% 降至 6.48%；Yan Pei 从全量恶意样本提取 113 个化合物，11 个单对象化合物解释一半键实例，54 个解释 90%；Miao Zhongqi 的 FAST-Lite 图校对在 WW 和 TE 上分别提升 +3.62pp 和 +1.52pp；Huang Xun 完成 10×8×12 威胁-场景-验收实例矩阵；Sui Hao 完成跨攻击族方法设计。",
+        "action": "教授应优先关注 Zhang Yihe 的 AgentOS 调度、Yan Pei 的化合物提取以及 Miao Zhongqi 的判责校对，它们已具备可重复数据。"
       },
       "teacherUnknown": {
-        "title": "老师此前不知道的增量",
+        "title": "老师原本不知道的新认知",
         "people": [
           "Huang Xun",
           "Sui Hao",
           "Zhang Yihe",
-          "Xu Yijia",
-          "Yao Guangyu",
-          "Yang Jincheng"
+          "Xu Yijia"
         ],
-        "whyItMatters": "这些是本周真正的新认知，可能改变后续研究主线或评测设计。",
-        "evidence": [
-          "Huang Xun：DMN（默认模式网络）+ Agent Immune System双态，在线低开销、离线自省纠错；仍为概念构思，未形式化。",
-          "Sui Hao：跨攻击族记忆投毒通过机制×生命周期二维表制造防御归因盲区；已有方法设计，未实验。",
-          "Zhang Yihe：资源争抢不只是拖慢时间，还会改变benchmark/RL判定；验证必须作为独立的调度类。",
-          "Xu Yijia：applicability gate拦截2个错误迁移的同时误拦截1个有效迁移，需要uncertainty state而非硬二元。",
-          "Yao Guangyu：漏洞预测应把“报告证据—资源生命周期—正常功能路径”做成结构化中间表示，而非让模型直接猜测试点。",
-          "Yang Jincheng：多步测试通过判定需同时记录终点结果与各步骤实际执行情况，不能只看终点。"
-        ],
-        "action": "要求相关人在下周报告实验验证结果；对仍只有概念的项目，明确最小可证伪动作和完成判据。"
+        "whyItMatters": "这些新认知可能开辟新的研究路径，需要教授评估是否纳入整体方向。",
+        "evidence": "Huang Xun 提出将脑科学 DMN 与 Agent Immune System 结合，形成在线低开销免疫与离线自省纠错双态机制；Sui Hao 提出跨攻击族方法的核心是制造防御侧归因与覆盖盲区，需通过接口转换桥接异构攻击原子；Zhang Yihe 证实资源争抢会改变 benchmark 和 RL 判定，而不仅是拖慢时间，验证必须作为独立调度类；Xu Yijia 发现 applicability gate 拦截了 2 个错误迁移也误拦了 1 个有效案例，需要 uncertainty state。",
+        "action": "教授应重点审阅这几份报告，确认哪些值得深入探索或需纠正方向。"
       },
       "risks": {
-        "title": "主要风险",
+        "title": "当前主要风险",
         "people": [
-          "全体未交者",
+          "全体未提交者",
           "Huang Xun",
           "Sui Hao",
-          "Hu Lianyu",
-          "Sun Moran",
-          "Kevin Constantine Halim",
-          "Li Mei",
-          "Xie Maoyi"
+          "Xu Yijia",
+          "Li Mei"
         ],
-        "whyItMatters": "这些风险会拖慢整体进展，或导致看似创新但无法验证的结论。",
-        "evidence": [
-          "55人未交周报，无法判断其进展与卡点。",
-          "Huang Xun的免疫框架v1.1仅设计规格，无代码和实测；DMN仍缺形式化定义。",
-          "Sui Hao的跨攻击族方法只有理论设计，尚无任何攻击效果数据。",
-          "Hu Lianyu的2D/3D融合demo无可量化评测，消融和语义对齐贡献未知。",
-          "Sun Moran本周仅完善PPT，情绪—调度尚未进入实验。",
-          "Kevin仍停留两个候选方向，无小样本pilot数据。",
-          "Li Mei的演示中授权状态由人工手动选择，未验证系统自主查证能力。",
-          "Xie Maoyi的信息均为自己隐藏，真实来源和未藏场景未测试。"
-        ],
-        "action": "对未交者限期补交；对设计类项目要求下周必须产出最小验证结果，否则降低资源投入。"
+        "whyItMatters": "大量工作停留在概念或设计阶段，未经历实验验证；提交率仅 40%，可能隐藏进度滞后或方向偏差；部分报告自认证据不足。",
+        "evidence": "57 人未提交；Huang Xun 的 Framework v1.1 无实验无数据；Sui Hao 的跨攻击族方法待下周实验；Xu Yijia 的 mechanism transfer gate 需要增加 uncertainty state；Li Mei 的规范建模示例仅 ¥250 估值且核心验证缺失；多个项目价值判断依赖假设。",
+        "action": "建议为概念性工作设立验证门禁，要求下周提供最小可验证实验数据；对未提交者进行跟进。"
       },
       "followUps": {
         "title": "下周关键跟进",
         "people": [
           "Huang Xun",
-          "Sui Hao",
-          "Li Mei",
-          "Feng Yalin",
-          "Wu Zhizhen",
           "Zhang Yihe",
-          "Xie Maoyi"
+          "Yan Pei",
+          "Xie Maoyi",
+          "Wu Zhizhen",
+          "Miao Zhongqi"
         ],
-        "whyItMatters": "这些跟进直接决定项目是继续、修正还是止损。",
-        "evidence": [
-          "Huang Xun需完成模块Gap分析，锁定MVP边界和唯一核心创新主线。",
-          "Sui Hao需跑跨攻击族攻击实验，与同族/基线对比实际效果。",
-          "Li Mei需与ABAC基线对比六例，并做单字段错配测试，证明方法创新。",
-          "Feng Yalin需固定题目与数据库，比较“只用题面”与“题面+当前未证目标”的检索效果。",
-          "Wu Zhizhen需用未见型号复核局部定位，并评估完整网格相对多视角深度图的额外收益。",
-          "Zhang Yihe需补方差/重复实验，并分开训练侧与检测侧的上下文依赖。",
-          "Xie Maoyi需接入真实日志、负责人、台账等来源，并在未藏过的场景验证地图写回。"
-        ],
-        "action": "在下次组会逐项确认是否完成；未完成的需说明关键障碍和替代路径。"
+        "whyItMatters": "推动从设计向实证、从片段向系统集成转化。",
+        "evidence": "Huang Xun 计划完成逐模块 Gap 分析与 MVP 边界锁定；Zhang Yihe 计划补重复实验和方差；Yan Pei 计划扩大化合物库的留出验证；Xie Maoyi 计划用二阶 RCA 补地图；Wu Zhizhen 计划接入单图复查接口；Miao Zhongqi 计划分离图关系与判后检查的贡献。",
+        "action": "需明确资源分配，优先保障已有 A 级证据的项目完成受控实验。"
       },
       "assets": {
-        "title": "可复用资产",
+        "title": "可沉淀资产",
         "people": [
-          "Huang Xun",
-          "Wu Zhizhen",
-          "Feng Yalin",
-          "Yan Pei",
+          "Chen Huabao",
           "Zhang Yihe",
-          "Zhou Zhenhong",
-          "Chen Huabao"
+          "Yan Pei",
+          "Wu Zhizhen",
+          "Huang Xun",
+          "Xie Maoyi"
         ],
-        "whyItMatters": "这些资产是后续实验和系统化的基础，值得沉淀。",
-        "evidence": [
-          "Huang Xun：Agent Immune System Framework v1.1规格、威胁×场景×验收矩阵、交互式HTML。",
-          "Wu Zhizhen：家庭场景四库v2.0（2,270物体、1,437功能、1,430事件、302系统）、532三维模型、187角色规则、487系统分支回归测试。",
-          "Feng Yalin：TheoremGraph本地数据、87万候选术语、经验迁移实验日志。",
-          "Yan Pei：113个化合物库、1,314种对象链、留一家族检验结果。",
-          "Zhang Yihe：eBPF命令门控+sched_ext CPU调度代码、observer lean优化版。",
-          "Zhou Zhenhong：TAPS-Bench六类场景、309反事实样本；Idea2AutoEval生成框架。",
-          "Chen Huabao：guarded_decide入口、输入有效性审计输出结构。"
-        ],
-        "action": "将资产登记到统一目录，标注版本、负责人和数据来源；避免重复构建。"
+        "whyItMatters": "这些工作流、模块和基准可复用至其他项目，加速团队知识沉淀。",
+        "evidence": "Chen Huabao 的 guarded entry 与分层 evaluator；Zhang Yihe 的 eBPF 门控与 sched_ext 调度器；Yan Pei 的化合物提取流程（一分半钟完成全量分析）；Wu Zhizhen 的家庭四库与角色匹配规则；Huang Xun 的 10×8×12 验收矩阵与 HTML 展示；Xie Maoyi 的二阶 RCA 地图补全规则。",
+        "action": "建议安排专人整合这些资产到 Brainary 或公共库，标记适用条件和证据等级。"
       },
       "peopleToRead": {
-        "title": "建议重点阅读的人",
+        "title": "值得细读的报告",
         "people": [
+          "Zhang Yihe",
+          "Yan Pei",
           "Huang Xun",
           "Sui Hao",
-          "Zhang Yihe",
           "Miao Zhongqi",
-          "Xu Yijia",
-          "Li Mei"
+          "Xie Maoyi"
         ],
-        "whyItMatters": "这些人的报告包含高认知增量或高风险的自我质疑，值得教授优先决策。",
-        "evidence": [
-          "Huang Xun提出DMN+免疫双态，可能成为新主线，但无实验。",
-          "Sui Hao跨攻击族方法有顶会潜力，但必须下周验证。",
-          "Zhang Yihe给出资源争抢改变判定的量化证据，并定位与已有工作的差异。",
-          "Miao Zhongqi修正了“找回上游就能改判”的错误假设，区分信息来源与首次错误使用。",
-          "Xu Yijia指出创新评测需防过度保守，gating不能硬二元。",
-          "Li Mei主动提出ABAC对照，说明当前单条规则示例不足以支撑创新。"
-        ],
-        "action": "建议1-on-1关注这些人的下周验证结果，并确认其止损/继续标准。"
+        "whyItMatters": "这些人的工作分别提供了硬数据、系统性设计或独特的方法论，有助于把握团队整体方向。",
+        "evidence": "Zhang Yihe 的内核调度实验数据扎实；Yan Pei 基于全量数据的自底向上模式发现；Huang Xun 的系统框架与跨学科映射；Sui Hao 的攻击族周期表方法；Miao Zhongqi 的失败判责实验迭代；Xie Maoyi 的二阶 RCA 与地图补全闭环。",
+        "action": "教授可安排一对一讨论，尤其关注 Yan Pei 和 Zhang Yihe 的后续计划。"
       }
     },
     "sectionCards": [
       {
         "id": "key-progress",
         "title": "关键硬进展",
-        "oneLine": "8个项目给出可复核定量结果，但部分效应量小或CI含0",
-        "count": 8
+        "oneLine": "AgentOS 调度验证、家庭四库、恶意化合物提取等提供了可重复的硬数据。",
+        "count": 6
       },
       {
         "id": "teacher-unknown",
-        "title": "老师新增认知",
-        "oneLine": "6条真正的新增认知，集中在跨学科机制与评测设计",
-        "count": 6
+        "title": "老师原本不知道的新认知",
+        "oneLine": "DMN 双态免疫、跨攻击族接口桥接、资源争抢改结果、gate 误拦有效迁移等四项。",
+        "count": 4
       },
       {
         "id": "risks",
         "title": "主要风险",
-        "oneLine": "55人未交，且多个高价值方向仍停留在设计或小样本",
-        "count": 8
+        "oneLine": "提交率仅 40%，多项工作停留设计阶段，缺乏实验验证和真实数据。",
+        "count": 57
       },
       {
         "id": "follow-ups",
-        "title": "下周关键跟进",
-        "oneLine": "7项最小验证是项目继续/修正/止损的硬门槛",
-        "count": 7
+        "title": "下周跟进",
+        "oneLine": "完成最小验证实验，落实 Gap 分析和受控对照。",
+        "count": 10
       },
       {
         "id": "assets",
-        "title": "可复用资产",
-        "oneLine": "7类资产值得登记和沉淀，包括框架、库、调度代码",
-        "count": 7
+        "title": "可沉淀资产",
+        "oneLine": "guarded entry、内核调度器、化合物提取流程等可复用模块。",
+        "count": 8
       },
       {
         "id": "people-to-read",
-        "title": "重点人物",
-        "oneLine": "6份报告具有高认知增量或主动自我质疑",
+        "title": "值得细读的报告",
+        "oneLine": "六份报告分别在硬数据、系统设计、跨学科方法上提供了独特价值。",
         "count": 6
       }
     ],
     "closingAdvice": [
-      "本周先处理55份未交周报，明确是流程阻塞还是投入不足；提交率39.6%严重影响整体管理。",
-      "对Huang Xun、Sui Hao、Xu Yijia三个只有设计的新方向，要求下周必须产出最小验证数据，否则暂缓论文主线投入。",
-      "把“规则需要执行证据”和“过程核验”作为本周最重要的自动化沉淀方向，优先落地evaluation protocol和evidence gate。",
-      "对Li Mei和Xie Maoyi，要求引入ABAC基线和真实信息源对照，确认方法增量是否来自研究贡献还是人工给定事实。",
-      "对Zhang Yihe的调度结果，要求补方差/置信区间和独立环境重复，避免把单次实验当成稳定结论。"
+      "本周硬进展集中在少数人，建议教授优先安排与 Zhang Yihe、Yan Pei、Miao Zhongqi 的一对一讨论，确认实验可复制性和下一步投入。",
+      "对 Huang Xun 和 Sui Hao 的概念性工作，必须在下周完成最小验证实验；若仍无数据，应考虑缩减优先级。",
+      "鉴于整体提交率过低，建议项目经理对未提交者进行专项跟进，并检查是否存在共性的认知或工具障碍。",
+      "可沉淀资产（如 guarded entry、二阶 RCA 地图补全、化合物提取流程）应尽快文档化并接入 Brainary，避免重复开发。",
+      "Professor 应强化“验证门禁”文化：任何新方法或框架若无实验数据支撑，不得进入论文主线或长时记忆。"
     ]
   }
 }
